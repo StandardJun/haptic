@@ -1,0 +1,14 @@
+{
+  "scene_id": 2,
+  "source": "results/perception_surface_validation/segformer_seed311/surfaces.csv",
+  "sample": "amos_0016_liver_v0_clear_front",
+  "model": "SegFormer-B0",
+  "status": "ok",
+  "label": "liver",
+  "probabilities": [
+    0.9948070244240664,
+    0.0005697793410566962,
+    0.0007804163453851588,
+    0.003842779889491757
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "haptic-fem-supported-head-v1",
+  "name": "contact_subset_l2_0p001_w_0p125__observed_at5_memory_then_old",
+  "support_mode": "observed_at5_memory_then_old",
+  "min_contacts": 5,
+  "early_contacts_max": 5,
+  "base_model_path": "../models/contact_subset_l2_0p001_w_0p125.json",
+  "base_model_sha256": "9fbfb62bd7dd93c60ebe5e3eae89fcd3ada00ab36091de562aa97360d0f733fe",
+  "reference_model_path": "../../bundled_external/6c9e2effc3fd_ungated_l2_0p01_w0p125.json",
+  "reference_model_sha256": "6c9e2effc3fd2009bac5ccb6deb21dabe500451a6250817c6846b569fbedb473",
+  "development_plan_sha256": "e9936e07c66aa58337cbc6d634660f39df5fd1194a0cae8ae75d621aeec3ddb0",
+  "fresh_evaluation_read": false
+}

@@ -1,0 +1,25 @@
+# Common DSAD recipe. This is an initial recipe, not a tuned result.
+model: resnet18
+task: auto
+root: data/dsad
+out: results/perception_vision/resnet18_seed0
+cache_dir: models/perception/pretrained
+data_cache: data/dsad/vision_cache/512
+pretrained: true
+seed: 0
+image_size: 512
+batch_size: 8
+epochs: 30
+learning_rate: 0.0001
+weight_decay: 0.01
+dropout: 0.2
+lambda_seg: 1.0
+class_weighting: inverse_frequency
+augment: true
+num_workers: 4
+num_threads: 4
+device: auto
+amp: true
+deterministic: true
+patience: 8
+grad_clip: 1.0

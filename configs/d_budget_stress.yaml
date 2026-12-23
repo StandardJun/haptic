@@ -1,0 +1,106 @@
+# 남은 횟수를 아는 정책(gp_straddle_budget) + 함께 고른 지도 설정(prior_robust_tuned). 극단 사례. 실행: python -m explore.stress --config configs/d_budget_stress.yaml
+# 값은 튜닝용 장면(configs/tune_pipeline.yaml, scene_seed 20261116)에서 골랐다. 이 파일의 장면으로 값을 고르지 않는다.
+# gp_straddle_budget은 per_budget: true라서 보고 예산마다 에피소드를 따로 돌린다.
+name: d_budget_stress
+scene_seed: 20261115
+seeds:
+- 0
+- 1
+- 2
+budgets:
+- 5
+- 10
+- 20
+- 40
+workers: 6
+base:
+  n_scenes: 100
+  validate: false
+  mesh:
+    name: dome
+    params:
+      size_m: 0.06
+      n: 31
+      curvature_radius_m: 0.06
+  scenes:
+    name: mock_scenes
+  tissue:
+    name: surrogate
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.004
+    max_force_N: 1.0
+reference_tissue:
+  name: surrogate
+  params:
+    noise_rel: 0.0
+    noise_abs_N: 0.0
+cases:
+- name: typical
+  note: '기준: baseline과 같은 생성 규칙(장면만 다름).'
+  scenes: {}
+- name: very_stiff_organ
+  note: 모든 장면의 배경이 장기 평균보다 +1.0(10배) 단단하다.
+  scenes:
+    atypical_frac: 1.0
+    atypical_shift: 1.0
+- name: very_soft_organ
+  note: 모든 장면의 배경이 장기 평균보다 −0.5(약 1/3배) 무르다.
+  scenes:
+    atypical_frac: 1.0
+    atypical_shift: -0.5
+- name: big_lump
+  note: 혹 반지름 15~22 mm. 60 mm 조각의 큰 부분을 덮는다.
+  scenes:
+    radius_m:
+    - 0.015
+    - 0.022
+- name: tiny_lump
+  note: 혹 반지름 2~4 mm.
+  scenes:
+    radius_m:
+    - 0.002
+    - 0.004
+- name: faint_lump
+  note: 혹 강성이 배경의 2.1~3배. 표면에서는 대부분 2배 미만으로 느껴진다(물리적 한계 확인용).
+  scenes:
+    stiffness_ratio:
+    - 2.1
+    - 3.0
+methods:
+- name: gp_straddle
+  policy:
+    name: gp_straddle
+- name: gp_straddle_budget
+  per_budget: true
+  policy:
+    name: gp_straddle_budget
+    params:
+      kappa_end: 1.0
+      kappa_far: 16
+      horizon: 40
+priors:
+- name: prior_robust
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+- name: prior_robust_tuned
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+        lengthscale_m: 0.016
+        sigma_g: 0.2
+        model_noise: 0.02

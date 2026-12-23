@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAPTIC · 통합된 파이프라인</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { color-scheme: light; --ink: #18303b; --muted: #516974; --line: #dbe6e8; --accent: #126656; }
+  body { margin: 0; background: #eef4f3; color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+  main { width: min(100%, 1440px); margin: auto; padding: 28px clamp(14px, 3vw, 42px); }
+  header, .bar, .controls, .legend, .reading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header, .bar, .run-status { justify-content: space-between; }
+  header { margin-bottom: 18px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -.055em; line-height: 1.25; }
+  h2 { font-size: 17px; letter-spacing: -.025em; }
+  .brand { margin-bottom: 4px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .15em; }
+  .muted, label { color: var(--muted); }
+  button, select { font: inherit; color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  button { cursor: pointer; }
+  button:hover, select:hover { border-color: #6a9d94; }
+  :focus-visible { outline: 3px solid #3f9b89; outline-offset: 2px; }
+  button:disabled { opacity: .55; cursor: default; }
+  button[aria-pressed="true"] { background: #def1eb; border-color: #a6d1c2; color: #164c3f; font-weight: 650; }
+  .run-actions { gap: 8px; }
+  .run-actions button { padding: 10px 14px; font-weight: 700; }
+  #start { border-color: var(--accent); background: var(--accent); color: white; }
+  .run-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; min-height: 52px; margin-bottom: 16px;
+    padding: 10px 15px; border: 1px solid #ccdfda; background: #f7fcfa; border-radius: 12px; }
+  .run-status.error { color: #96382c; border-color: #e7bdb6; background: #fff6f3; }
+  .progress { display: flex; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  progress { accent-color: var(--accent); width: 92px; }
+  .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .card { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 5px 18px #20433c08; }
+  .bar { min-height: 65px; padding: 13px 16px; }
+  .pipeline .bar { min-height: 126px; }
+  @media (min-width: 1050px), (max-width: 600px) { .pipeline .bar { min-height: 96px; } }
+  .pipeline #layers { flex-basis: 100%; }
+  .pipeline #layers button { padding: 5px 7px; font-size: 12px; }
+  .controls, label { font-size: 13px; }
+  .controls { gap: 5px; }
+  .part-name { color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: normal; white-space: nowrap; }
+  h2 .part-name { margin-inline-end: 5px; }
+  #explorationControls { border-inline-start: 1px solid var(--line); padding-inline-start: 6px; }
+  #explorationControls[hidden] { display: none; }
+  canvas { display: block; width: 100%; }
+  .surface { height: clamp(290px, 37vw, 440px); touch-action: none; cursor: grab; border-block: 1px solid var(--line);
+    background: radial-gradient(ellipse at 50% 42%, #fcffff, #e8f1ef); }
+  .surface:active { cursor: grabbing; }
+  .body { padding: 13px 16px 15px; }
+  .reading { justify-content: space-between; gap: 5px 16px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .reading strong { margin-left: 4px; }
+  #curve { height: 128px; margin-top: 8px; }
+  .curve-key { display: flex; flex-wrap: wrap; gap: 5px 15px; color: var(--muted); font-size: 12px; }
+  .curve-key span { display: inline-flex; align-items: center; gap: 5px; }
+  .sample-dot { width: 7px; height: 7px; background: #126656; border-radius: 50%; }
+  .fit-line { width: 17px; border-top: 2px solid #db8830; }
+  .legend { justify-content: space-between; gap: 8px 14px; font-size: 13px; }
+  .scale { flex: 1; min-width: 120px; max-width: 330px; font-size: 11px; color: var(--muted); }
+  #ramp { display: block; height: 9px; border-radius: 5px; border: 1px solid #18303b12; }
+  .ticks { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .key { display: flex; flex-wrap: wrap; gap: 7px 14px; align-items: center; margin-top: 11px; color: var(--muted); font-size: 12px; }
+  .key i { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; }
+  .key .chosen-dot { border: 2px solid #e39829; }
+  .key .fixed-rim-mark { width: 14px; height: 2px; border-radius: 1px; background: #4054a4; vertical-align: middle; }
+  .inside-key { margin: 0 0 8px; }
+  #mapMetrics { margin-top: 10px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .view-tools { margin-top: 12px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 900px) {
+    .workspace { gap: 12px; }
+    .bar { min-height: 64px; padding: 9px 11px; }
+    .bar .controls button { padding-inline: 6px; font-size: 12px; }
+    .body { padding-inline: 11px; }
+    h2 { font-size: 15px; }
+  }
+  @media (max-width: 600px) { .workspace { grid-template-columns: 1fr; } .surface { height: min(62vw, 390px); min-height: 235px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="brand">HAPTIC</p><h1>통합된 파이프라인</h1></div>
+    <div class="controls run-actions">
+      <label id="surfaceChooser" hidden>표면 <select id="surfaceSelect"></select></label>
+      <button id="resetView" title="탐색 결과와 두 화면의 시점 초기화" disabled>초기화</button>
+      <button id="nextStep" disabled>다음 단계</button>
+      <button id="start" disabled>전체 실행</button>
+    </div>
+  </header>
+  <div class="run-status" id="runStatus">
+    <p id="status" role="status">표면 메시와 초기 지도를 불러오는 중…</p>
+    <div class="progress"><progress id="progress" aria-label="완료한 접촉" value="0" max="1"></progress><b id="count">0 / —</b></div>
+  </div>
+  <div class="workspace">
+    <section class="card" aria-labelledby="femTitle">
+      <div class="bar">
+        <h2 id="femTitle"><span class="part-name">Contact physics</span> FEM 시뮬레이터</h2>
+        <label for="gain">변형 표시 <select id="gain"><option value="1">1×</option><option value="5" selected>5×</option><option value="10">10×</option></select></label>
+      </div>
+      <canvas id="organ" class="surface" aria-label="반투명 간 표면, 단단한 내포물, FEM 접촉 위치"></canvas>
+      <div class="body">
+        <div class="key inside-key">
+          <span><i style="background:#df7131" aria-hidden="true"></i>내포물<span id="inclusionCount"></span></span>
+          <span><i style="background:#b44b45" aria-hidden="true"></i>현재 선택한 위치</span>
+          <span id="fixedRimKey" hidden><i class="fixed-rim-mark" aria-hidden="true"></i>고정 경계</span>
+        </div>
+        <div class="reading">
+          <span>접촉 위치<strong id="vertex">—</strong></span>
+          <span>최대 힘<strong id="force">—</strong></span>
+          <span>표면강성<strong id="stiffness">—</strong></span>
+        </div>
+        <canvas id="curve" aria-label="FEM 힘–변위 계산점과 Hertz 피팅 곡선"></canvas>
+        <div class="curve-key" aria-label="힘–변위 그래프 범례">
+          <span><i class="sample-dot" aria-hidden="true"></i>FEM 계산값</span>
+          <span><i class="fit-line" aria-hidden="true"></i>Hertz 피팅</span>
+        </div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="mapTitle">
+      <div class="bar">
+        <h2 id="mapTitle"><span class="part-name">Stiffness mapping</span> 강성 추정 지도</h2>
+        <div class="controls" id="layers" aria-label="지도 종류">
+          <button data-layer="mean_logE" aria-pressed="true">예상 강성</button>
+          <button data-layer="sd_logE" aria-pressed="false">불확실성</button>
+          <button data-layer="p_abnormal" aria-pressed="false">이상 확률</button>
+          <div class="controls" id="explorationControls" role="group" aria-labelledby="explorationLabel" hidden>
+            <span class="part-name" id="explorationLabel">Exploration</span>
+            <button data-layer="corrected_logE" aria-pressed="false">보정 강성</button>
+            <button data-layer="detection" aria-pressed="false">이상 판정</button>
+          </div>
+        </div>
+      </div>
+      <canvas id="map" class="surface" aria-label="관측한 위치와 선택한 위치가 표시된 간 표면 지도"></canvas>
+      <div class="body">
+        <div class="legend">
+          <b id="scaleLabel">예상 강성 [kPa]</b>
+          <div class="scale"><i id="ramp" aria-hidden="true"></i><div class="ticks" id="ticks"></div></div>
+        </div>
+        <div class="key" aria-label="지도 표식 범례">
+          <span><i style="background:#176459" aria-hidden="true"></i>관측한 위치</span>
+          <span><i class="chosen-dot" aria-hidden="true"></i>선택한 위치</span>
+        </div>
+        <p class="muted" id="mapMetrics" hidden></p>
+      </div>
+    </section>
+  </div>
+  <p class="view-tools">휠은 화면별 확대/축소 · 드래그는 두 화면 함께 회전 · 자동 회전은 Z축</p>
+</main>
+<script type="module" src="/explore.mjs"></script>
+</body>
+</html>

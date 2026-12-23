@@ -1,0 +1,208 @@
+{
+  "backend": "SURROGATE ONLY, not FEM or real tissue",
+  "archived_original_result": "Original local archive: d_learned_anomaly_head",
+  "original_full_metrics_sha256": "788a0e7a087c884a6fef5cf5a4802fa0abafbe43ce79ecb4b28fee150893f81b",
+  "preserved_model_sha256": "9fca90232e4083a0b9ebc051da1a7da59564b42a849cbea14eca77a7c6adc56d",
+  "source_locks_verified": {
+    "haptic/contracts.py": "c287a92bc709085a0cf9ed985dabce554ae3689938e4422f343f5ab290000f7a",
+    "explore/policies.py": "d0c5ce0f823dbac2ca8146bae04e67ef0403c2001e47759ea2c99e5534afbc05",
+    "explore/run_episode.py": "0e1706a00a9f92014f35c5649e71d9e95b16028773675b5b6108d766d30e14f0",
+    "explore/run_experiment.py": "ff0b507c3fe7e1c5b0b2d87319183627f5308a99929eff15fea9877ba1882721",
+    "explore/metrics.py": "e700dcf2826ca17c39c62b972fa39c5230e8a5061973d3511a2c8a2984a8156a",
+    "explore/dataset.py": "22fd62d3e785845804facc1db43fa803219c6a9a88a7e22e880db4910927f9a2",
+    "contact/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contact/surrogate.py": "041e44a8168d6fba3a875d75adf92125f37118b5cda654095aea635f2c536f64",
+    "contact/detectability.py": "837ddee503235e9d097fb744a35ade88f248cda3e7839b6122ebc46f50b32f2a",
+    "contact/mock.py": "acf19ac4afe4b6c54fb330296c87e1067c8bdaf94ccf456db4496da2e0074263",
+    "mapping/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mapping/prior_effect.py": "8e8e7fb043b5c4f1f859ab410a3b045207dfd039e5f54af0316d84ad59bc52dc",
+    "mapping/spectral.py": "aaff3aad9cadf78c7c3e390cc302712eedda6765af970035804c032521e10ec8",
+    "mapping/graph_gp.py": "729cf98f125a1fa1fe0c4574b84a9ad1da4a0354a4b1e090122ab4834bc66c02",
+    "mapping/viz.py": "18bee71a6e095369b5bb2520b7f6f0b233c0d8b65d84d2f6baf12d1a81ffb179",
+    "mapping/compare.py": "a8b3917d807cf24aa37a48558d40bd2d3048b29176cb008eb466fca0f3d21f1f",
+    "mapping/fit_hyper.py": "957b236e7cb097a7c0b8d05827a47b036134657308183fc0fbf49e11cdb1538e",
+    "mapping/mock.py": "150f52d55c4d2d1bde3b98436f694b197c285ac9ce67ce9e912751d20dda2ed1",
+    "perception/baseline.py": "cf965a53e7243d0545bd433045c248b7698e022348cc123c8eb27e82447c3281",
+    "perception/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "perception/mock.py": "31133fad52be49a9dada041d5c1a52c5eb368df1fdb96dccb3075510161ecbba",
+    "explore/early_boundary_selector.py": "df14b9783e9089ef410a83346a911411469820ff818dc1b1e425a762a30a580b",
+    "explore/state_selector.py": "fc6e541adcc3a5d8448c69809397e317cd2b7f627512916ceb20efac062a8932",
+    "explore/early_boundary_study.py": "090c19e3150182c411041c773f1972367b60878f2438a8feb05b2ed31504e9cb",
+    "explore/state_selector_study.py": "937e21e9e4da7c4bc02c52fdc155b89d1f6733f860b8dba03f0b65137189177c",
+    "explore/traced_episode.py": "c6b0cdf025dcdcf356bbccdd8c7692555e7e551b4c3f6d62749e3ca5157c4d08",
+    "explore/traced_experiment.py": "90234dbb2486f6f4afa87e2d9095419cc3feb94976f58f27669343b7d6d939c9",
+    "explore/early_info_policy.py": "77df0a3819cb729c5e27a97a5c4fa970f69a1092cb2b42b2a6be00237aaa89e0",
+    "explore/first_five_policy.py": "4c3107ae3ad1be151a0ac037551d811d0ad731574023d7fe89f4abab67ddb311",
+    "explore/first_five_recovery_policy.py": "262fc44a62996e4f466a53f744a8618295ca9de19cc5d5676f339fbbfcb12474",
+    "explore/balanced_late_selector.py": "9011d69e36bbaa827554360d68f218d0beaee7cebe6a07d5086b197abe3b8a58",
+    "explore/late_recovery_selector.py": "f1d8f633c6aab15d1b18d5637deae21a97a93211d8241760a7a145a1d704b4be",
+    "configs/d_learned_anomaly_head.yaml": "e0b5f396d7fe0e8054c57a4c0fed3bc48e41c0d23f13b833b0de3b1d46e3b792",
+    "explore/anomaly_head.py": "1f0f049a9a68100fd1c739128da2219bf8720b8f07821e652d6a28a5de8bd232",
+    "explore/train_anomaly_head.py": "08490618af8ae731e8c6052c299302ce15bdda2a887894067364a412a56cda97",
+    "explore/prediction_episode.py": "8123a5c246c7f011489cae3c5ed368fdf14da1146439fa0e2b641acf137b41e9",
+    "explore/prediction_experiment.py": "da6d95aa9f1a815e9d2ec21c00a8a9738105b017259c8a5d93fb2537a9557d41",
+    "explore/prediction_training_data.py": "b9a7df193b262c4e4cada76c23de83094bbd5bb86a333509770f0ebce29e4c7c",
+    "explore/prediction_study.py": "fa9cdf132a4f64b223acefe1e8e9d23a7ba819fa27b4ed8663f74506cd80d2bc",
+    "haptic/registry.py": "0491dbe51ae68694229a159a2d98d6a56b68944f701fd02eefe7b15c8f6e0f05"
+  },
+  "archived_evaluation_scene_seed": 2026112808,
+  "archived_scene_count": 100,
+  "abnormal_scene_count": 71,
+  "normal_scene_count": 29,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "press_depth_m": 0.004,
+  "evaluation_vertices": 961,
+  "summary": [
+    {
+      "method": "early_router",
+      "prior": "prior",
+      "contacts": 5,
+      "dice": 0.2763207860893663,
+      "false_alarm_rate": 0.004532407524709837,
+      "logE_rmse": 0.1611661668777731,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "early_router",
+      "prior": "prior",
+      "contacts": 10,
+      "dice": 0.4770829861406286,
+      "false_alarm_rate": 0.004988471196112151,
+      "logE_rmse": 0.14247790461274457,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "early_router",
+      "prior": "prior",
+      "contacts": 20,
+      "dice": 0.6502671015374892,
+      "false_alarm_rate": 0.00690020797789501,
+      "logE_rmse": 0.12884996335258195,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "early_router",
+      "prior": "prior",
+      "contacts": 40,
+      "dice": 0.6886705716755399,
+      "false_alarm_rate": 0.00810233837470854,
+      "logE_rmse": 0.12519396045875825,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "prior",
+      "contacts": 5,
+      "dice": 0.2763207860893663,
+      "false_alarm_rate": 0.004532407524709837,
+      "logE_rmse": 0.1611661668777731,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "prior",
+      "contacts": 10,
+      "dice": 0.4770829861406286,
+      "false_alarm_rate": 0.004988471196112151,
+      "logE_rmse": 0.14247790461274457,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "prior",
+      "contacts": 20,
+      "dice": 0.6678742040203505,
+      "false_alarm_rate": 0.0045927747166352095,
+      "logE_rmse": 0.12884996335258195,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "prior",
+      "contacts": 40,
+      "dice": 0.7167660673786442,
+      "false_alarm_rate": 0.005810333340183295,
+      "logE_rmse": 0.12519396045875825,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "early_router",
+      "prior": "no_prior",
+      "contacts": 5,
+      "dice": 0.24650900123622474,
+      "false_alarm_rate": 0.005117803918359135,
+      "logE_rmse": 0.15821073926371684,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "early_router",
+      "prior": "no_prior",
+      "contacts": 10,
+      "dice": 0.4837324697894319,
+      "false_alarm_rate": 0.005358091202622642,
+      "logE_rmse": 0.14073771792213888,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "early_router",
+      "prior": "no_prior",
+      "contacts": 20,
+      "dice": 0.6393643252987217,
+      "false_alarm_rate": 0.006913642258175129,
+      "logE_rmse": 0.12869442930857308,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "early_router",
+      "prior": "no_prior",
+      "contacts": 40,
+      "dice": 0.6814623625263949,
+      "false_alarm_rate": 0.008025018792008102,
+      "logE_rmse": 0.12518039082916196,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "no_prior",
+      "contacts": 5,
+      "dice": 0.24650900123622474,
+      "false_alarm_rate": 0.005117803918359135,
+      "logE_rmse": 0.15821073926371684,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "no_prior",
+      "contacts": 10,
+      "dice": 0.4837324697894319,
+      "false_alarm_rate": 0.005358091202622642,
+      "logE_rmse": 0.14073771792213888,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "no_prior",
+      "contacts": 20,
+      "dice": 0.6592312214342764,
+      "false_alarm_rate": 0.004566913595275288,
+      "logE_rmse": 0.12869442930857308,
+      "clean_scene_false_positive": 0.0
+    },
+    {
+      "method": "head_model",
+      "prior": "no_prior",
+      "contacts": 40,
+      "dice": 0.7101790725394707,
+      "false_alarm_rate": 0.005876289166602893,
+      "logE_rmse": 0.12518039082916196,
+      "clean_scene_false_positive": 0.0
+    }
+  ],
+  "interpretation": "Original independent100 evaluation at the time of model freezing; preserved and re-aggregated now. No new100 rerun claimed. No claim of0.7 in FEM."
+}

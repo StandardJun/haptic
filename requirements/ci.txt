@@ -1,0 +1,6 @@
+# Everything needed to run the full test suite without skips (all optional module dependencies).
+# Install torch/torchvision first (see requirements/torch.txt), then: pip install -r requirements/ci.txt
+-r ../contact/requirements-organ.txt
+-r perception-vision.txt
+-r perception-shapes.txt
+opencv-python-headless==5.1.0.95

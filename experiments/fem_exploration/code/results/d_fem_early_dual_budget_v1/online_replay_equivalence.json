@@ -1,0 +1,10 @@
+{
+  "frames": 32,
+  "max_error": {
+    "p_abnormal": 0.0,
+    "mean_logE": 0.0,
+    "sd_logE": 0.0
+  },
+  "inputs": "TRAIN1001/1002 actual selected curves",
+  "online45_vs_batched_replay": true
+}

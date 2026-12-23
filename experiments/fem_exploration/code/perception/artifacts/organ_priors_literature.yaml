@@ -1,0 +1,239 @@
+# 장기별 정상 강성 표 (문헌 근거). 단위: log10(E / Pa), Young's modulus E.
+# 비압축성 연조직(nu ≈ 0.5) 가정 하에 전단 탄성계수 G → E = 2(1 + nu)G ≈ 3G 변환,
+# 전단파 속도 c_s → E = 3 * rho * c_s^2 (rho = 1000 kg/m^3) 변환 후
+# 대수정규 모멘트 정합 및 전체 분산 법칙(Law of Total Variance)으로 문헌을 통합한다.
+# 재현 및 검증: python -X utf8 -m perception.organ_priors
+
+abnormal_ratio: 2.0
+abnormal_ratio_source: >-
+  Venkatesh et al. 2008 (https://doi.org/10.2214/AJR.07.3123; liver malignant cutoff 5.0/2.3=2.17x);
+  Hennedige et al. 2016 (https://doi.org/10.1007/s00330-015-3835-8);
+  Shi et al. 2018 (https://doi.org/10.1007/s00330-017-5062-y; pancreas PDAC median ratio 2.45x vs benign MFP 1.40x, cutoff 1.51x)
+abnormal_ratio_rationale: >-
+  정상 조직의 개체 간 변동(2sd ≈ 1.36~1.50x)과 양성 염증·양성 종괴(1.17~1.40x) 위쪽이면서,
+  악성 고형 병변 판정 기준(간 2.17x, 췌장 PDAC 중앙 2.45x, 절단값 1.51x)과 맞닿는 k = 2.0을 채택한다.
+
+organs:
+  liver:
+    mu_logE: 3.7576
+    sd_logE: 0.0662
+    normal_range_E_kPa: [4.22, 7.76]
+    modality: MRE
+    conversion: "E = 3 * G (nearly incompressible, nu ≈ 0.5); E = 3 * rho * c_s^2 (rho = 1000 kg/m^3)"
+    source: >-
+      Rouviere et al. 2006 (https://doi.org/10.1148/radiol.2402050606);
+      Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484);
+      Venkatesh et al. 2008 (https://doi.org/10.2214/AJR.07.3123);
+      Singh et al. 2015 (https://doi.org/10.1016/j.cgh.2014.09.046)
+    studies:
+      - citation: "Rouviere et al., Radiology 2006"
+        doi: "https://doi.org/10.1148/radiol.2402050606"
+        method: "60 Hz MRE (shear stiffness G)"
+        quantity: "shear_modulus_kPa"
+        mean: 2.0
+        sd: 0.3
+        g_to_e: 3.0
+      - citation: "Dittmann et al., Magn Reson Med 2017"
+        doi: "https://doi.org/10.1002/mrm.26484"
+        method: "Multifrequency MRE tomoelastography (n=9)"
+        quantity: "shear_wave_speed_m_s"
+        mean: 1.36
+        sd: 0.10
+        rho_kg_m3: 1000.0
+    cross_modality_check:
+      - citation: "Yin et al., Clin Gastroenterol Hepatol 2007"
+        doi: "https://doi.org/10.1016/j.cgh.2007.06.012"
+        note: "정상 간 ~2.1–2.2 kPa, 섬유화(>=F1) 판정 기준 G >= 2.93 kPa"
+      - citation: "Venkatesh et al., AJR 2008"
+        doi: "https://doi.org/10.2214/AJR.07.3123"
+        note: "정상 간 평균 G = 2.3 kPa (E ≈ 6.9 kPa)"
+      - citation: "Healthy adult 2D-SWE reference"
+        note: "E = 5.10 ± 1.02 kPa (mu_logE = 3.6991, sd_logE = 0.0860; MRE 통합치 대비 -0.059 log10 Pa)"
+    diffuse_disease:
+      condition: "Hepatic fibrosis / cirrhosis (간섬유화·간경변)"
+      shift_logE: 0.43
+      shift_range_logE: [0.35, 0.55]
+      notes: "Rouviere 2006 만성 간질환 G=5.6±5.0 kPa(+0.447), Venkatesh 2008 섬유화 간 G=5.9 kPa(+0.409), Singh 2015 IPD 메타분석 F0–F4 단계화."
+      sources:
+        - "https://doi.org/10.1148/radiol.2402050606"
+        - "https://doi.org/10.2214/AJR.07.3123"
+        - "https://doi.org/10.1016/j.cgh.2014.09.046"
+    focal_lesion:
+      status: "literature_verified"
+      condition: "Malignant hepatic tumors (HCC, metastases, cholangiocarcinoma)"
+      malignant_ratio_range: [3.4, 4.4]
+      cutoff_ratio: 2.17
+      notes: "Venkatesh 2008 악성 10.1 kPa vs 정상 2.3 kPa(4.39배), 양성 2.7 kPa(1.17배), 절단값 5.0 kPa(2.17배); Hennedige 2016 악성 7.9 kPa vs 양성 3.1 kPa; Garteiser 2012 점탄성 감별."
+      sources:
+        - "https://doi.org/10.2214/AJR.07.3123"
+        - "https://doi.org/10.1007/s00330-015-3835-8"
+        - "https://doi.org/10.1007/s00330-012-2474-6"
+    notes: "정상 간 실질 MRE 기준 통합값(E = 5.72 kPa, 95% 4.22–7.76 kPa)."
+
+  spleen:
+    mu_logE: 4.1244
+    sd_logE: 0.0795
+    normal_range_E_kPa: [9.24, 19.20]
+    modality: MRE
+    conversion: "E = 3 * G (nearly incompressible, nu ≈ 0.5); E = 3 * rho * c_s^2 (rho = 1000 kg/m^3)"
+    source: >-
+      Talwalkar et al. 2009 (https://doi.org/10.2214/AJR.07.3504);
+      Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484);
+      Obrzut et al. 2023 (https://doi.org/10.26044/ecr2023/C-23243);
+      Luekiatphaisan & Tanpowpong 2024 (https://doi.org/10.4103/jmu.jmu_171_23)
+    studies:
+      - citation: "Talwalkar et al., AJR 2009"
+        doi: "https://doi.org/10.2214/AJR.07.3504"
+        method: "60 Hz MRE (n=12 healthy, shear stiffness G)"
+        quantity: "shear_modulus_kPa"
+        mean: 3.6
+        sd: 0.3
+        g_to_e: 3.0
+      - citation: "Dittmann et al., Magn Reson Med 2017"
+        doi: "https://doi.org/10.1002/mrm.26484"
+        method: "Multifrequency MRE tomoelastography (n=9)"
+        quantity: "shear_wave_speed_m_s"
+        mean: 2.20
+        sd: 0.10
+        rho_kg_m3: 1000.0
+      - citation: "Obrzut et al., ECR 2023"
+        doi: "https://doi.org/10.26044/ecr2023/C-23243"
+        method: "60 Hz MRE healthy cohort (shear stiffness G)"
+        quantity: "shear_modulus_kPa"
+        mean: 5.09
+        sd: 0.65
+        g_to_e: 3.0
+    cross_modality_check:
+      - citation: "Luekiatphaisan & Tanpowpong, J Med Ultrasound 2024"
+        doi: "https://doi.org/10.4103/jmu.jmu_171_23"
+        note: "2D-SWE 정상 성인 E = 12.6 ± 1.18 kPa (mu_logE = 4.0985, sd_logE = 0.0406; MRE 통합치 대비 -0.026 log10 Pa)"
+    diffuse_disease:
+      condition: "Portal hypertension / chronic liver disease congestion (문맥압 항진증·만성 간질환 비장 경화)"
+      shift_logE: 0.33
+      shift_range_logE: [0.19, 0.47]
+      notes: "Talwalkar 2009 만성 간질환 비장 G=5.6±5.0 kPa(+0.192), 식도정맥류 동반 >=10.5 kPa(+0.465)."
+      sources:
+        - "https://doi.org/10.2214/AJR.07.3504"
+    focal_lesion:
+      status: "limited_literature"
+      condition: "Focal splenic tumors (표준화된 MRE 국소 종양 배수 문헌 부족)"
+      notes: "비장 국소 종괴의 대규모 MRE/SWE 강성 비율 문헌이 부족해 공통 이상 배수 k = 2.0을 간·췌장 근거에서 준용한다."
+      sources:
+        - "https://doi.org/10.2214/AJR.07.3123"
+        - "https://doi.org/10.1007/s00330-017-5062-y"
+    notes: "정상 비장 MRE 기준 통합값(E = 13.32 kPa, 95% 9.24–19.20 kPa). 간·췌장보다 명확히 단단함."
+
+  pancreas:
+    mu_logE: 3.6136
+    sd_logE: 0.0882
+    normal_range_E_kPa: [2.74, 6.17]
+    modality: MRE
+    conversion: "E = 3 * G (nearly incompressible, nu ≈ 0.5); E = 3 * rho * c_s^2 (rho = 1000 kg/m^3)"
+    source: >-
+      Shi et al. 2015 (https://doi.org/10.1002/jmri.24572);
+      Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484);
+      3T MRE healthy pancreas 2025 (https://doi.org/10.4103/njcp.njcp_192_25);
+      Shi et al. 2018 (https://doi.org/10.1007/s00330-017-5062-y)
+    studies:
+      - citation: "Shi et al., J Magn Reson Imaging 2015"
+        doi: "https://doi.org/10.1002/jmri.24572"
+        method: "40 Hz 3D EPI MRE (shear stiffness G)"
+        quantity: "shear_modulus_kPa"
+        mean: 1.15
+        sd: 0.17
+        g_to_e: 3.0
+      - citation: "Dittmann et al., Magn Reson Med 2017"
+        doi: "https://doi.org/10.1002/mrm.26484"
+        method: "Multifrequency MRE tomoelastography (n=9)"
+        quantity: "shear_wave_speed_m_s"
+        mean: 1.20
+        sd: 0.12
+        rho_kg_m3: 1000.0
+      - citation: "Healthy adult 3T MRE study 2025"
+        doi: "https://doi.org/10.4103/njcp.njcp_192_25"
+        method: "3T MRE (shear stiffness G)"
+        quantity: "shear_modulus_kPa"
+        mean: 1.587
+        sd: 0.115
+        g_to_e: 3.0
+    cross_modality_check:
+      - citation: "2D-SWE healthy pancreas evaluation"
+        doi: "https://doi.org/10.4329/wjr.v17.i11.111651"
+        note: "2D-SWE/p-SWE 정상 췌장 E = 5.2–7.6 kPa (SD 1.9–2.6 kPa; 대표값 6.4±2.2 kPa → mu_logE = 3.7819, MRE 대비 +0.168 log10 Pa)"
+    diffuse_disease:
+      condition: "Autoimmune / chronic pancreatitis (자가면역·만성 췌장염)"
+      shift_logE: 0.33
+      shift_range_logE: [0.25, 0.40]
+      notes: "Shi et al. 2018 (Eur J Radiol) 정상 중앙 G=1.24 kPa vs 자가면역 췌장염 중앙 G=2.67 kPa (+0.333 log10 Pa)."
+      sources:
+        - "https://doi.org/10.1016/j.ejrad.2018.09.001"
+    focal_lesion:
+      status: "literature_verified"
+      condition: "Pancreatic ductal adenocarcinoma (PDAC) vs mass-forming pancreatitis (MFP)"
+      malignant_ratio_median: 2.45
+      malignant_ratio_iqr: [1.75, 3.31]
+      benign_ratio_median: 1.40
+      cutoff_ratio: 1.51
+      notes: "Shi et al. 2018 (Eur Radiol) PDAC 종괴 중앙 3.30 kPa(배경 대비 비 2.45), 전이암 2.42, 신경내분비종양 2.09 vs 양성 종괴성 췌장염(MFP) 1.40; ROC 절단값 1.5117(민감도 77.8%, 특이도 83.3%)."
+      sources:
+        - "https://doi.org/10.1007/s00330-017-5062-y"
+    notes: "정상 췌장 MRE 기준 통합값(E = 4.11 kPa, 95% 2.74–6.17 kPa). 간·비장보다 무름."
+
+  other:
+    mu_logE: 3.8942
+    sd_logE: 0.2283
+    normal_range_E_kPa: [2.74, 22.43]
+    modality: MRE
+    conversion: "Equal-weight composite across abdominal solid organs via E = 3 * rho * c_s^2 (rho = 1000 kg/m^3)"
+    source: >-
+      Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484; abdominal organs composite);
+      3T kidney MRE 2025 (https://doi.org/10.1097/MD.0000000000046167)
+    studies:
+      - citation: "Dittmann et al., Magn Reson Med 2017 (Pancreas)"
+        doi: "https://doi.org/10.1002/mrm.26484"
+        method: "Multifrequency MRE tomoelastography (n=9)"
+        quantity: "shear_wave_speed_m_s"
+        mean: 1.20
+        sd: 0.12
+        rho_kg_m3: 1000.0
+      - citation: "Dittmann et al., Magn Reson Med 2017 (Liver)"
+        doi: "https://doi.org/10.1002/mrm.26484"
+        method: "Multifrequency MRE tomoelastography (n=9)"
+        quantity: "shear_wave_speed_m_s"
+        mean: 1.36
+        sd: 0.10
+        rho_kg_m3: 1000.0
+      - citation: "Dittmann et al., Magn Reson Med 2017 (Kidney)"
+        doi: "https://doi.org/10.1002/mrm.26484"
+        method: "Multifrequency MRE tomoelastography (n=9)"
+        quantity: "shear_wave_speed_m_s"
+        mean: 1.93
+        sd: 0.22
+        rho_kg_m3: 1000.0
+      - citation: "Dittmann et al., Magn Reson Med 2017 (Spleen)"
+        doi: "https://doi.org/10.1002/mrm.26484"
+        method: "Multifrequency MRE tomoelastography (n=9)"
+        quantity: "shear_wave_speed_m_s"
+        mean: 2.20
+        sd: 0.10
+        rho_kg_m3: 1000.0
+    cross_modality_check:
+      - citation: "Healthy adult 3T kidney MRE study 2025"
+        doi: "https://doi.org/10.1097/MD.0000000000046167"
+        note: "정상 신장 3T MRE G = 2.36 ± 0.14 kPa (E = 7.08 kPa, mu_logE = 3.8493)"
+    diffuse_disease:
+      condition: "Non-specific abdominal organ stiffening (범용 복강 장기 경화 범위)"
+      shift_logE: 0.35
+      shift_range_logE: [0.20, 0.50]
+      notes: "간·비장·췌장 미만성 상승폭과 연동된 범용 보수적 범위."
+      sources:
+        - "https://doi.org/10.1148/radiol.2402050606"
+        - "https://doi.org/10.2214/AJR.07.3504"
+        - "https://doi.org/10.1016/j.ejrad.2018.09.001"
+    focal_lesion:
+      status: "composite_reference"
+      condition: "Generic solid lesion cutoff transfer"
+      notes: "위·대장·소장 등 관강 장기는 연동운동과 얇은 벽 두께로 정상인 표준 MRE/SWE 규준표가 희소하므로 복강 4장기(췌장·간·신장·비장) 통합 분포를 사용한다."
+      sources:
+        - "https://doi.org/10.1002/mrm.26484"
+    notes: "DSAD 'other' 클래스(위·결장·소장·신장/요관·혈관 등)를 포괄하는 복강 장기 통합 분포(E = 7.84 kPa, 95% 2.74–22.43 kPa)."

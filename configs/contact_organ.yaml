@@ -1,0 +1,31 @@
+name: contact_organ
+seed: 0
+mesh_path: results/contact_organ/source/amos_0153_liver.npz
+prior_path: results/contact_organ/source/organ_priors.yaml
+organ: liver
+# null selects the original vertex with highest world z; an integer keeps D's ID.
+vertex_id: null
+# null uses 10**A.mu_logE for a deterministic reference material (not a measurement).
+background_E_Pa: null
+inclusion:
+  # Fixed to this original vertex, independently of the selected press vertex.
+  anchor_vertex_id: 598
+  radius_m: 0.006
+  surface_depth_m: 0.005
+  stiffness_ratio: 5.0
+max_depth_m: 0.0005
+max_force_N: 1.0
+frames: 9
+# Single-contact runner and click simulator. Controlled studies use the fixed FEM settings below.
+contact_probe:
+  adaptive_probe: true
+  max_initial_overlap_m: 0.00002
+fem:
+  mesh_size_m: 0.00075
+  coarse_size_m: 0.012
+  refinement_radius_m: 0.0065
+  probe_radius_m: 0.005
+  poisson_ratio: 0.45
+  support_axis: 2
+  support_fraction: 0.10
+  max_dofs: 180000

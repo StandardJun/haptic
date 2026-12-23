@@ -1,0 +1,19 @@
+# A's GT projected region -> D's constrained policy -> existing B/C loop.
+# Run perception.demo_projection first, then explore.demo_region_episode.
+name: perception_region
+seed: 0
+scene_seed: 20261113
+n_scenes: 1
+budget: 40
+validate: true
+
+mesh: {name: dome, params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}}
+prior: {name: mock_prior, params: {mode: oracle}}
+scenes: {name: mock_scenes, params: {scene_id_start: 6}}
+tissue: {name: surrogate}
+estimator: {name: hertz_ls}
+mapper: {name: graph_gp}
+policy: {name: gp_straddle}
+press: {max_depth_m: 0.004, max_force_N: 1.0}
+contact_region:
+  path: results/perception_projection/projection.npz

@@ -1,0 +1,16 @@
+name: contact_smoke
+seed: 0
+scene_seed: 0
+n_scenes: 1
+budget: 2
+validate: true
+mesh: {name: mock_grid, params: {size_m: 0.04, n: 5}}
+prior: {name: mock_prior, params: {mode: uniform}}
+scenes: {name: mock_scenes, params: {max_inclusions: 0}}
+tissue:
+  name: fem
+  params: {mesh_size_m: 0.001, n_samples: 4, refinement_radius_m: 0.002}
+estimator: {name: hertz_ls}
+mapper: {name: graph_gp, params: {n_modes: 20}}
+policy: {name: grid}
+press: {max_depth_m: 0.0005, max_force_N: 1.0}

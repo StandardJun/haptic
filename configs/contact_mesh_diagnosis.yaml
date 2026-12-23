@@ -1,0 +1,22 @@
+seed: 0
+base_config: configs/contact_organ.yaml
+vertex_id: 598
+reference_radius_m: 0.006
+reference_center_depth_m: 0.011
+reference_stiffness_ratio: 5.0
+surface_spacing_m: 0.0005
+surface_radius_m: 0.0065
+volume_field_spacing_m: 0.0005
+volume_coarse_size_m: 0.006
+inclusion_divisions: 6
+# Sparse 1.5 mm constraints inverted one element; excluded with user approval.
+# Keep all constraints for the remaining, independently controlled comparisons.
+contact_subset_spacings_m: [0.0]
+coarse_field_sizes_m: [0.012, 0.008, 0.006]
+probe_volume_spacings_m: [0.002, 0.0015, 0.001]
+probe_volume_radius_m: 0.004
+probe_volume_depth_m: 0.008
+inclusion_division_levels: [3, 4, 6]
+focused_surface_spacings_m: [0.0005, 0.00035, 0.00025]
+focused_surface_radius_m: 0.003
+focused_volume_spacing_m: 0.0015

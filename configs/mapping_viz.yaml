@@ -1,0 +1,14 @@
+# Mapping: 그림: 장면 몇 개를 골라 접촉 스텝별 지도를 그린다.
+name: mapping_viz
+seed: 0
+n_scenes: 10
+scene_ids: [0, 1, 3]
+steps: [0, 5, 20]
+
+mesh: {name: mock_grid, params: {size_m: 0.04, n: 20}}
+prior: {name: mock_prior, params: {mode: uniform}}
+scenes: {name: mock_scenes}
+tissue: {name: mock}
+estimator: {name: hertz_ls}
+mapper: {name: graph_gp}
+policy: {name: grid}

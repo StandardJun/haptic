@@ -1,0 +1,170 @@
+{
+ "model": {
+  "device": "cpu",
+  "detector": "segformer_b0",
+  "detector_sha256": "56becc434fd5b104bc6094dcb36e86bdf03431771fbd54dd4f00dc288e67050b",
+  "segmenter_sha256": "dea62e9d86e035b06326bdc407bd879ff9bb2a97da5c8894c1609f46864d6397"
+ },
+ "organs": [
+  "liver",
+  "spleen",
+  "pancreas",
+  "other"
+ ],
+ "frames": {
+  "09": {
+   "frame": "assets/hamlyn_frames/hamlyn_09/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "liver",
+   "score": 0.9877875447273254,
+   "probabilities": [
+    0.9997257428468839,
+    6.478539810057431e-07,
+    4.014704368957396e-05,
+    0.0002334622554454757
+   ],
+   "iou_vs_team_mask": 0.9999696954391636
+  },
+  "14": {
+   "frame": "assets/hamlyn_frames/hamlyn_14/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "liver",
+   "score": 0.97812819480896,
+   "probabilities": [
+    0.9999885077021864,
+    1.1071361988751868e-06,
+    1.991734292055877e-06,
+    8.393427322741532e-06
+   ],
+   "iou_vs_team_mask": 1.0
+  },
+  "15": {
+   "frame": "assets/hamlyn_frames/hamlyn_15/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "liver",
+   "score": 0.9917196035385132,
+   "probabilities": [
+    0.999987574016021,
+    2.9188109531543654e-07,
+    6.00007833108548e-06,
+    6.134024552523184e-06
+   ],
+   "iou_vs_team_mask": 1.0
+  },
+  "16": {
+   "frame": "assets/hamlyn_frames/hamlyn_16/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "liver",
+   "score": 0.9858739972114563,
+   "probabilities": [
+    0.9999973059308527,
+    3.309680608371241e-07,
+    1.6788766948708086e-06,
+    6.84224391624822e-07
+   ],
+   "iou_vs_team_mask": 0.9999896882766016
+  },
+  "17": {
+   "frame": "assets/hamlyn_frames/hamlyn_17/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "other",
+   "score": 0.6628036499023438,
+   "probabilities": [
+    0.0039264926607055686,
+    0.00030514659582374387,
+    2.8040358036509585e-05,
+    0.9957403203854343
+   ],
+   "iou_vs_team_mask": 0.9999365374851921
+  },
+  "19": {
+   "frame": "assets/hamlyn_frames/hamlyn_19/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "liver",
+   "score": 0.904412031173706,
+   "probabilities": [
+    0.7717724118960857,
+    6.871088238284366e-05,
+    0.00010725641320148623,
+    0.2280516208083301
+   ],
+   "iou_vs_team_mask": 1.0
+  },
+  "20": {
+   "frame": "assets/hamlyn_frames/hamlyn_20/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "other",
+   "score": 0.6668856143951416,
+   "probabilities": [
+    4.362609451057071e-06,
+    1.3676511678695517e-05,
+    3.902966193713025e-06,
+    0.9999780579126766
+   ],
+   "iou_vs_team_mask": 0.9999642288637298
+  },
+  "22": {
+   "frame": "assets/hamlyn_frames/hamlyn_22/frame.png",
+   "proposals": 2,
+   "status": "ok",
+   "label": "other",
+   "score": 0.5772446990013123,
+   "probabilities": [
+    0.016694106374728134,
+    0.00011496464009047969,
+    4.193179889564182e-06,
+    0.9831867358052918
+   ],
+   "iou_vs_team_mask": 0.9999185760581041
+  },
+  "23": {
+   "frame": "assets/hamlyn_frames/hamlyn_23/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "other",
+   "score": 0.7692224979400635,
+   "probabilities": [
+    0.10740502691204411,
+    0.0001178925826601584,
+    1.7689019258922876e-05,
+    0.8924593914860368
+   ],
+   "iou_vs_team_mask": 0.9998417283266727
+  },
+  "26": {
+   "frame": "assets/hamlyn_frames/hamlyn_26/frame.png",
+   "proposals": 3,
+   "status": "ok",
+   "label": "other",
+   "score": 0.48839977383613586,
+   "probabilities": [
+    0.49554611161141,
+    0.001897934051290749,
+    0.005270517688971735,
+    0.49728543664832736
+   ],
+   "iou_vs_team_mask": 0.4077692705152896
+  },
+  "27": {
+   "frame": "assets/hamlyn_frames/hamlyn_27/frame.png",
+   "proposals": 1,
+   "status": "ok",
+   "label": "liver",
+   "score": 0.8220865726470947,
+   "probabilities": [
+    0.963967307485141,
+    0.027564479281052816,
+    0.0045924032949164134,
+    0.003875809938889731
+   ],
+   "iou_vs_team_mask": 0.9998490452109593
+  }
+ }
+}

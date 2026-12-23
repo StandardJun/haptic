@@ -1,0 +1,129 @@
+# 통합 파이프라인(장기 인식을 AMOS 영상에서): 한 장면 = AMOS 장기 영상 한 장 + 그 장기 종류의 강성으로 만든 dome 조각.
+#   Perception  (1) AMOS 테스트 환자의 장기 영상(간·비장·췌장)에 SegFormer-B0 → 장기 확률 → 문헌 강성 표와 함께 지도의 사전
+#               (2) dome 표면 영상에 같은 SegFormer-B0 → 마스크 → 메시 꼭짓점 → 누를 수 있는 영역(49개 후보와의 교집합)
+#   Exploration 그 영역 안에서 다음에 누를 곳을 고름(fem_curve_coverage)
+#   Contact physics  누를 때마다 실제 FEM, hertz_ls로 국소 강성 추정
+#   Stiffness mapping  graph_gp 갱신
+#   Exploration  판정 모델(fem_residual_curve)이 이상 영역과 보정된 강성 지도를 냄
+# 실행: python -m explore.run_pipeline --config configs/pipeline_amos.yaml
+#   (가중치는 README의 드라이브 링크, AMOS 테스트 렌더는 python -m perception.amos_assets --test;
+#    python -m perception.render_organ_rgb --test; python -m perception.render_organ_rgb --test --novel-views)
+# configs/pipeline.yaml 과 다른 점: 장면의 장기가 간·비장·췌장 33개씩이고(거기서는 모두 간), 장기 사전이 AMOS 영상의 추론에서 온다.
+#   장면의 장기와 영상의 장기는 종류만 같다. dome의 모양은 그 환자의 장기에서 온 것이 아니다.
+# 장면: 다른 실험에 쓴 적 없는 99개(scene_seed 2026121204, 번호 15000–15098). 병변·배경 생성 값은 pipeline.yaml 과 같다.
+# 시드는 하나만 돌린다. 이전 실험에서 시드 5개의 결과가 행 단위로 같았다(FEM과 인식이 결정적이고 정책에 동률이 없었다).
+# 사전의 강성 값: 문헌 표가 아니라, 학습용 합성 장면 300개에서 잰 '표면에서 느껴지는 강성'의 장기별 평균·표준편차
+#   (perception/organ_priors_felt_dome.yaml, explore/felt_prior.py 로 만든다. 평가 장면과 번호·시드가 다르다).
+#   장면 자체는 문헌 표로 만든다(base.scene_prior).
+# 비교 조건: perception = 전체 연결, no_perception = 49점 전부 허용·장기 사전 없음(flat).
+name: pipeline_amos_single
+scene_seed: 2026121204
+seeds:
+- 0
+report_steps:
+- 5
+- 10
+- 20
+- 30
+- 40
+workers: 11
+perception:
+  root: results/pipeline_amos_perception
+  candidate_region: explore/fem_region_dome15.npz
+  organ_views: true
+base:
+  n_scenes: 99
+  budget: 40
+  validate: true
+  mesh:
+    name: dome
+    params:
+      n: 15
+      size_m: 0.06
+      curvature_radius_m: 0.06
+  scenes:
+    name: fem_valid_scenes
+    params:
+      scene_id_start: 15000
+      scene_params:
+        table_mu_offset:
+          liver: 0.08
+          spleen: -0.07
+          pancreas: 0.06
+        table_sd_scale: 1.5
+        atypical_frac: 0.3
+        atypical_shift: 0.35
+        atypical_shift_sd: 0.1
+        radius_m:
+        - 0.004
+        - 0.012
+        stiffness_ratio:
+        - 2.5
+        - 10.0
+        depth_m:
+        - 0.003
+        - 0.008
+  tissue:
+    name: fem
+    params:
+      mesh_size_m: 0.00075
+      refinement_radius_m: 0.002
+      growth: 1.7
+      n_samples: 4
+      element_order: 1
+      max_dofs: 180000
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+  policy:
+    name: fem_curve_coverage
+  prediction_head:
+    name: fem_residual_curve
+    budget: 40
+  scene_prior:
+    name: segformer_prior
+    params:
+      domain: sim
+priors:
+- name: perception
+  override:
+    prior:
+      name: rgb_prior
+      params:
+        root: results/pipeline_amos_perception
+        source: organ_view
+        table_path: perception/organ_priors_felt_dome.yaml
+    contact_region:
+      path: results/pipeline_amos_perception/scene_{scene_id}/region.npz
+    mapper:
+      name: graph_gp
+      params:
+        n_modes: 80
+        background: robust
+        lengthscale_m: 0.016
+        sigma_g: 0.2
+        model_noise: 0.02
+        broad_prob: 0.0
+        single_hypothesis: true
+- name: no_perception
+  override:
+    prior:
+      name: segformer_prior
+      params:
+        mode: flat
+        domain: sim
+    contact_region:
+      path: explore/fem_region_dome15.npz
+    mapper:
+      name: graph_gp
+      params:
+        n_modes: 80
+        background: robust
+        lengthscale_m: 0.016
+        sigma_g: 0.2
+        model_noise: 0.02
+        broad_prob: 0.0
+        single_hypothesis: true
+        diffuse_prob: 0.0

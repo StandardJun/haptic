@@ -1,0 +1,19 @@
+seed: 0
+base_config: configs/contact_organ.yaml
+vertex_id: 598
+surface_spacing_m: 0.001
+surface_radius_m: 0.0065
+volume_coarse_size_m: 0.008
+inclusion_divisions: 4
+probe_volume_spacings_m: [0.002, 0.0015, 0.001]
+probe_volume_radius_m: 0.004
+probe_volume_depth_m: 0.008
+reference_radius_m: 0.006
+reference_center_depth_m: 0.011
+reference_stiffness_ratio: 5.0
+reference_volume_spacing_m: 0.0015
+max_dofs: 180000
+comparisons:
+  - {name: P1_common, element_order: 1, contact_mode: vertices}
+  - {name: P2_common, element_order: 2, contact_mode: vertices}
+  - {name: P2_native, element_order: 2, contact_mode: all}

@@ -1,0 +1,37 @@
+# D beta 비교: baseline의 개발용 장면/모델/사전/접촉 설정을 유지한다.
+# 선택 규칙은 d_ucb_beta_protocol.json에 사전 기록한다.
+name: d_ucb_beta_dev
+scene_seed: 20261113
+seeds: [0, 1, 2, 3, 4]
+budgets: [5, 10, 20, 40]
+workers: 4
+
+base:
+  n_scenes: 100
+  validate: false
+  mesh: {name: dome, params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}}
+  scenes: {name: mock_scenes}
+  tissue: {name: surrogate}
+  estimator: {name: hertz_ls}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+reference_tissue: {name: surrogate, params: {noise_rel: 0.0, noise_abs_N: 0.0}}
+
+methods:
+  - {name: ucb_beta_0p5, policy: {name: gp_ucb, params: {beta: 0.5}}}
+  - {name: ucb_beta_1, policy: {name: gp_ucb, params: {beta: 1.0}}}
+  - {name: ucb_beta_2, policy: {name: gp_ucb, params: {beta: 2.0}}}
+  - {name: gp_straddle, policy: {name: gp_straddle}}
+
+priors:
+  - name: prior
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp}
+  - name: no_prior
+    override:
+      prior: {name: confusion_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+
+figures:
+  map_scene_ids: []

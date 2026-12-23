@@ -1,0 +1,4 @@
+# Optional perception data preparation dependencies; base.txt remains simulation-only.
+# Install into the project environment before running perception.prepare_dsad.
+pyarrow==26.0.1
+Pillow==12.1.1

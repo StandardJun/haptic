@@ -1,0 +1,53 @@
+# Run with python -m explore.run_episode --config configs/contact_explore_smoke.yaml.
+# Reuses the AMOS liver and fixed inclusion from the click simulator.
+name: contact_explore_fixed_organ
+seed: 0
+n_scenes: 1
+budget: 20
+validate: true
+
+mesh:
+  name: organ_npz
+  params:
+    path: results/contact_organ/source/amos_0153_liver.npz
+prior:
+  name: confusion_prior
+  params:
+    mode: oracle
+    table_path: results/contact_organ/source/organ_priors.yaml
+scenes:
+  name: fixed_organ
+  params:
+    config_path: configs/contact_organ.yaml
+tissue:
+  name: fem_organ
+  params:
+    mesh_size_m: 0.00075
+    coarse_size_m: 0.012
+    refinement_radius_m: 0.0065
+    probe_radius_m: 0.005
+    adaptive_probe: true
+    max_initial_overlap_m: 0.00002  # 0.02 mm along the probe axis
+    poisson_ratio: 0.45
+    support_axis: 2
+    support_fraction: 0.10
+    max_dofs: 180000
+    n_samples: 8
+estimator: hertz_ls
+mapper:
+  name: graph_gp
+  params:
+    background: robust
+    lengthscale_m: 0.016
+    sigma_g: 0.2
+    model_noise: 0.02
+policy:
+  name: gp_straddle_budget
+  params:
+    kappa_end: 1.0
+    kappa_far: 16
+    horizon: 40
+press:
+  max_depth_m: 0.0005
+  max_force_N: 1.0
+  retry_infeasible_contacts: true

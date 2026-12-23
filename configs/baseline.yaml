@@ -1,0 +1,41 @@
+# 전체 baseline: 곡면 메시 + 서로게이트 조직 + 계층적 그래프 GP + 기준선 정책 4종 × 사전 2조건.
+# 임시값이 많다(강성 표, 혼동 행렬, 서로게이트 계수). 조건은 docs/BASELINE.md 맨 위에 있다.
+name: baseline
+scene_seed: 20261113        # 장면 100개를 정하는 시드. 모든 방법이 같은 장면을 쓴다
+seeds: [0, 1, 2, 3, 4]      # 조직 잡음, 정책 무작위성, 분류기 샘플링
+budgets: [5, 10, 20, 40]    # 보고할 접촉 예산. 에피소드는 최대 예산까지 한 번 돌리고 중간 스텝을 읽는다
+workers: 6
+
+base:
+  n_scenes: 100
+  validate: false
+  mesh: {name: dome, params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}}
+  scenes: {name: mock_scenes}
+  tissue: {name: surrogate}
+  estimator: {name: hertz_ls}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+# 느껴지는 강성 지도(지도 일치의 기준)를 만들 때 쓰는 잡음 없는 조직
+reference_tissue: {name: surrogate, params: {noise_rel: 0.0, noise_abs_N: 0.0}}
+
+methods:
+  - {name: random, policy: {name: random}}
+  - {name: grid, policy: {name: grid_geodesic}}
+  - {name: gp_uncertainty, policy: {name: gp_uncertainty}}
+  - {name: gp_ucb, policy: {name: gp_ucb, params: {beta: 1.0}}}
+  - {name: gp_straddle, policy: {name: gp_straddle}}   # 경계 찾기. kappa는 기본값(1.96), 튜닝하지 않음
+
+priors:
+  - name: prior             # 분류기(임시 혼동 행렬) 장기 사전 + 미만성 가설
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp}
+  - name: no_prior          # 사전 없음: 배경 사전을 매우 넓게, 미만성 가설 없음
+    override:
+      prior: {name: confusion_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+
+figures:
+  map_scene_ids: [5, 6]     # 지도 그림을 그릴 장면(장면 목록에서의 순번). 내포물 1개, 2개
+  map_steps: [0, 10, 40]
+  map_method: gp_straddle

@@ -1,0 +1,24 @@
+{
+  "schema": "haptic-early-area-freeze-v1",
+  "model_path": "/Users/sunayoon/Documents/Codex/HAPTIC-fem-early-detection/results/d_fem_early_area_v1/selected_memory.json",
+  "model_sha256": "a69654387eb797092becb36c05fc2f4a8361bc6e55f0ac2ede9065d5f0e2cccf",
+  "scope": "Reuse existing TRAIN154 weights and cached selected FEM curves; no new FEM solves or training. Evaluate all contacts0..40.",
+  "early_operating_point": {
+    "cost": 0.5,
+    "power": 2,
+    "radius_m": 0.005
+  },
+  "handoff": {
+    "memory_contact": 10,
+    "raw_late_score_start": 0.15,
+    "final_contact": 40,
+    "final_output": "Exact frozen reference"
+  },
+  "selection": "Chosen on DEV200 and DEV20 before the previous100 recheck. User prioritized early Dice over low early false alarms.",
+  "previous100_role": "Previously evaluated test cohort, recheck only; not newly independent. No model selection on this cohort.",
+  "known_limitations": [
+    "All-four nonworsening is not claimed: early false alarms increase.",
+    "Memory does not guarantee monotonic true Dice.",
+    "One existing coarse mesh and cached FEM setup; not clinical validation."
+  ]
+}

@@ -1,0 +1,32 @@
+# Data, model weights and large results
+data/
+models/
+results/**/*.npz
+results/**/*.pt
+results/**/*.ckpt
+results/**/*.mp4
+*.npz
+!/contact/assets/hamlyn_surface_truth.npz
+*.pt
+*.pth
+*.ckpt
+*.mp4
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Generated outputs
+results/smoke/
+
+results/

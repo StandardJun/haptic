@@ -1,0 +1,11 @@
+# Only the small frozen coefficient file and archived aggregates are versioned.
+!results/
+results/*
+!results/archived_surrogate/
+!results/d_anomaly_head_training/
+results/d_anomaly_head_training/*
+!results/d_anomaly_head_training/models/
+results/d_anomaly_head_training/models/*
+!results/d_anomaly_head_training/models/spatial_l2_0p01_w0p25.json
+__pycache__/
+*.pyc

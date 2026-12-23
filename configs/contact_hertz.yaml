@@ -1,0 +1,20 @@
+name: contact_hertz
+seed: 0
+size_m: 0.1
+E_Pa: [1000.0, 3000.0, 10000.0]
+mesh_sizes_m: [0.00075, 0.0005]
+max_depth_m: 0.0005
+fit_min_depth_m: 0.00015
+max_force_N: 10.0
+fem:
+  thickness_m: 0.04
+  probe_radius_m: 0.005
+  poisson_ratio: 0.45
+  refinement_radius_m: 0.003
+  growth: 1.5
+  n_samples: 9
+  element_order: 1
+limits:
+  E_relative_error: 0.20
+  slope_error: 0.15
+  refinement_force_change: 0.05

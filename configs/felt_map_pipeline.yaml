@@ -1,0 +1,79 @@
+# 통합 파이프라인(configs/pipeline.yaml 의 rgb 조건, 같은 장면 100개)의 강성 지도를 '표면에서 느껴지는 강성'을 정답으로 평가한다.
+# 실행: python -m explore.felt_map_eval --config configs/felt_map_pipeline.yaml   (먼저 explore.run_pipeline 으로 인식 결과가 있어야 한다)
+# 느껴지는 강성 = 누를 수 있는 모든 꼭짓점을 실제 FEM으로 0.5 mm 눌러 hertz_ls로 추정한 값. 평가에만 쓴다.
+name: felt_map_pipeline
+scene_seed: 2026121201
+workers: 11
+cache_dir: results/felt_map_pipeline_cache
+base:
+  n_scenes: 100
+  budget: 40
+  validate: true
+  mesh:
+    name: dome
+    params:
+      n: 15
+      size_m: 0.06
+      curvature_radius_m: 0.06
+  scenes:
+    name: fem_valid_scenes
+    params:
+      scene_id_start: 12000
+      organs:
+      - liver
+      scene_params:
+        table_mu_offset:
+          liver: 0.08
+          spleen: -0.07
+          pancreas: 0.06
+        table_sd_scale: 1.5
+        atypical_frac: 0.3
+        atypical_shift: 0.35
+        atypical_shift_sd: 0.1
+        radius_m:
+        - 0.004
+        - 0.012
+        stiffness_ratio:
+        - 2.5
+        - 10.0
+        depth_m:
+        - 0.003
+        - 0.008
+  tissue:
+    name: fem
+    params:
+      mesh_size_m: 0.00075
+      refinement_radius_m: 0.002
+      growth: 1.7
+      n_samples: 4
+      element_order: 1
+      max_dofs: 180000
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+  policy:
+    name: fem_curve_coverage
+  prediction_head:
+    name: fem_residual_curve
+    budget: 40
+  mapper:
+    name: graph_gp
+    params:
+      n_modes: 80
+      background: robust
+      lengthscale_m: 0.016
+      sigma_g: 0.2
+      model_noise: 0.02
+      broad_prob: 0.0
+  contact_region:
+    path: results/pipeline_perception/scene_{scene_id}/region.npz
+conditions:
+- name: pipeline
+  seeds:
+  - 0
+  prior:
+    name: rgb_prior
+    params:
+      root: results/pipeline_perception

@@ -1,0 +1,70 @@
+# Launch with python -m contact.interactive_organ --surfaces.
+# Each Hamlyn mesh can be explored with one or two simulated inclusions.
+base:
+  seed: 0
+  budget: 40
+  validate: true
+  estimator: hertz_ls
+  surface_truth: contact/assets/hamlyn_surface_truth.npz
+  mapper:
+    name: graph_gp
+    params:
+      n_modes: 80
+      background: robust
+      lengthscale_m: 0.016
+      lengthscale_reference_area_m2: 0.003967998700495269
+      sigma_g: 0.2
+      model_noise: 0.02
+      diffuse_prob: 0.0
+  policy:
+    name: gp_straddle_budget
+    params: {horizon: 40, kappa_far: 8, kappa_end: 1}
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+    retry_infeasible_contacts: true
+surfaces:
+  hamlyn14:
+    label: Hamlyn 14 · 내포물 2개
+    override: &hamlyn_block
+      n_scenes: 1
+      scene_index: 0
+      mesh: {name: surface_npz, params: {path: assets/hamlyn14/expected/hamlyn_new_mesh.npz}}
+      prior: {name: segformer_prior, params: {mode: flat, domain: sim}}
+      contact_region: {interior_only: true}
+      synthetic_inclusions:
+        - {anchor_vertex: 65, radius_m: 0.0045, surface_depth_m: 0.0015, stiffness_ratio: 6}
+        - {anchor_vertex: 159, radius_m: 0.0045, surface_depth_m: 0.0015, stiffness_ratio: 6}
+      reconstruction_apparent_ratio: 1.102  # Hamlyn 14 experiment's apparent stiffness cutoff
+      scenes:
+        name: mock_scenes
+        params: {scene_id_start: 141913, organs: [liver], max_inclusions: 0, atypical_frac: 0, table_sd_scale: 0}
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 0.00002
+          fixed_support: base
+          n_samples: 4
+  hamlyn14_one:
+    label: Hamlyn 14 · 내포물 1개
+    override:
+      <<: *hamlyn_block
+      synthetic_inclusions: &single_inclusion
+        - {anchor_vertex: 112, radius_m: 0.0045, surface_depth_m: 0.0015, stiffness_ratio: 6}
+  hamlyn19:
+    label: Hamlyn 19 · 내포물 2개
+    override: &hamlyn19_block
+      <<: *hamlyn_block
+      mesh: {name: surface_npz, params: {path: results/hamlyn19_reconstruction/hamlyn_new_mesh.npz}}
+      scenes:
+        name: mock_scenes
+        params: {scene_id_start: 193540, organs: [liver], max_inclusions: 0, atypical_frac: 0, table_sd_scale: 0}
+  hamlyn19_one:
+    label: Hamlyn 19 · 내포물 1개
+    override:
+      <<: *hamlyn19_block
+      synthetic_inclusions: *single_inclusion

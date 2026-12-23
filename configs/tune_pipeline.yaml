@@ -1,0 +1,104 @@
+# 2단계: 격자 탐색 후보를 튜닝용 장면(scene_seed 20261116)에서 전체 파이프라인으로 비교. 지도 후보 × 정책 kappa.
+# 실행: python scripts/make_figures.py --config configs/tune_pipeline.yaml --rerun
+name: tune_pipeline
+scene_seed: 20261116
+seeds:
+- 0
+- 1
+- 2
+budgets:
+- 5
+- 10
+- 20
+- 40
+workers: 6
+base:
+  n_scenes: 100
+  validate: false
+  mesh:
+    name: dome
+    params:
+      size_m: 0.06
+      n: 31
+      curvature_radius_m: 0.06
+  scenes:
+    name: mock_scenes
+  tissue:
+    name: surrogate
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.004
+    max_force_N: 1.0
+reference_tissue:
+  name: surrogate
+  params:
+    noise_rel: 0.0
+    noise_abs_N: 0.0
+methods:
+- name: k1.96
+  policy:
+    name: gp_straddle
+    params:
+      kappa: 1.96
+- name: k4
+  policy:
+    name: gp_straddle
+    params:
+      kappa: 4
+- name: k8
+  policy:
+    name: gp_straddle
+    params:
+      kappa: 8
+- name: k16
+  policy:
+    name: gp_straddle
+    params:
+      kappa: 16
+priors:
+- name: default
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+- name: l22_s10
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+        lengthscale_m: 0.022
+        sigma_g: 0.1
+        model_noise: 0.02
+- name: l16_s20
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+        lengthscale_m: 0.016
+        sigma_g: 0.2
+        model_noise: 0.02
+figures:
+  map_scene_ids:
+  - 5
+  - 6
+  map_steps:
+  - 0
+  - 10
+  - 40
+  map_method: k4

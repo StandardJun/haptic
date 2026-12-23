@@ -1,0 +1,51 @@
+# 실제 학습·보정된 SegFormer-B0 분류기 혼동 행렬과 문헌 강성 표의 전체 파이프라인 비교.
+# baseline.yaml과 동일한 100장면(scene_seed 20261113), 5시드, 4개 예산에서
+# 사전 없음 / 임시 0.8 혼동 행렬 / SegFormer(실제 DSAD 테스트) / SegFormer(생성 AMOS 테스트) / 정답 장기를 비교한다.
+name: perception_prior_eval
+scene_seed: 20261113
+seeds: [0, 1, 2, 3, 4]
+budgets: [5, 10, 20, 40]
+workers: 6
+
+base:
+  n_scenes: 100
+  validate: false
+  mesh: {name: dome, params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}}
+  scenes: {name: mock_scenes}
+  tissue: {name: surrogate}
+  estimator: {name: hertz_ls}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+reference_tissue: {name: surrogate, params: {noise_rel: 0.0, noise_abs_N: 0.0}}
+
+methods:
+  - {name: grid, policy: {name: grid_geodesic}}
+  - {name: gp_uncertainty, policy: {name: gp_uncertainty}}
+  - {name: gp_straddle, policy: {name: gp_straddle}}
+
+priors:
+  - name: no_prior
+    override:
+      prior: {name: confusion_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: placeholder_0.8
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp}
+  - name: segformer_real
+    override:
+      prior: {name: segformer_prior, params: {mode: classifier, domain: real}}
+      mapper: {name: graph_gp}
+  - name: segformer_sim
+    override:
+      prior: {name: segformer_prior, params: {mode: classifier, domain: sim}}
+      mapper: {name: graph_gp}
+  - name: oracle
+    override:
+      prior: {name: segformer_prior, params: {mode: oracle}}
+      mapper: {name: graph_gp}
+
+figures:
+  map_scene_ids: [5, 6]
+  map_steps: [0, 10, 40]
+  map_method: gp_straddle

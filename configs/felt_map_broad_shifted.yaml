@@ -1,0 +1,117 @@
+# 지도의 "사전이 이 환자에게 안 맞는다" 가설(broad_prob)을 0.2로 켰을 때, 사전이 초기 지도를 늦추는 현상이 없어지는지 본다.
+# 값 0.2는 실행 전에 정했다(미만성 가설의 기본 확률과 같은 값). 결과를 보고 고르지 않았다.
+# 실행: python -m explore.felt_map_eval --config configs/felt_map_broad_shifted.yaml
+name: felt_map_broad_shifted
+scene_seed: 2026121202
+workers: 11
+perception_root: results/prior_effect_perception
+cache_dir: results/prior_effect_fem_cache
+base:
+  n_scenes: 99
+  budget: 40
+  validate: true
+  mesh:
+    name: dome
+    params:
+      n: 15
+      size_m: 0.06
+      curvature_radius_m: 0.06
+  scenes:
+    name: fem_valid_scenes
+    params:
+      scene_id_start: 13000
+      scene_params:
+        table_mu_offset:
+          liver: 0.08
+          spleen: -0.07
+          pancreas: 0.06
+        table_sd_scale: 1.5
+        atypical_frac: 0.3
+        atypical_shift: 0.35
+        atypical_shift_sd: 0.1
+        radius_m:
+        - 0.004
+        - 0.012
+        stiffness_ratio:
+        - 2.5
+        - 10.0
+        depth_m:
+        - 0.003
+        - 0.008
+  tissue:
+    name: fem
+    params:
+      mesh_size_m: 0.00075
+      refinement_radius_m: 0.002
+      growth: 1.7
+      n_samples: 4
+      element_order: 1
+      max_dofs: 180000
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+  policy:
+    name: fem_curve_coverage
+  contact_region:
+    path: explore/fem_region_dome15.npz
+  prediction_head:
+    name: fem_residual_curve
+    budget: 40
+  mapper:
+    name: graph_gp
+    params:
+      n_modes: 80
+      background: robust
+      lengthscale_m: 0.016
+      sigma_g: 0.2
+      model_noise: 0.02
+      broad_prob: 0.0
+conditions:
+- name: flat
+  seeds:
+  - 0
+  prior:
+    name: segformer_prior
+    params:
+      mode: flat
+      domain: sim
+- name: oracle
+  seeds: &id001
+  - 0
+  prior: &id002
+    name: segformer_prior
+    params:
+      mode: oracle
+      domain: sim
+- name: oracle_broad
+  seeds: *id001
+  prior: *id002
+  mapper_params:
+    broad_prob: 0.2
+- name: classifier
+  seeds: &id003
+  - 0
+  prior: &id004
+    name: segformer_prior
+    params:
+      mode: classifier
+      domain: sim
+- name: classifier_broad
+  seeds: *id003
+  prior: *id004
+  mapper_params:
+    broad_prob: 0.2
+- name: image
+  seeds: &id005
+  - 0
+  prior: &id006
+    name: rgb_prior
+    params:
+      root: results/prior_effect_perception
+- name: image_broad
+  seeds: *id005
+  prior: *id006
+  mapper_params:
+    broad_prob: 0.2

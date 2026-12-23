@@ -1,0 +1,10 @@
+# 장기별 정상 강성 표. 단위 log10(E / Pa).
+# !! 전부 임시값이다. 문헌 근거 없음. A 담당이 출처 있는 값으로 바꾼다(perception/CLAUDE.md 2절).
+# 탄성영상 문헌의 전단 탄성계수 G를 쓸 때는 E ≈ 3G로 바꾸고 그 사실을 source에 적는다.
+abnormal_ratio: 2.0          # k: 배경의 몇 배부터 이상인가. 임시값
+abnormal_ratio_source: "placeholder, unverified"
+organs:
+  liver:    {mu_logE: 3.3, sd_logE: 0.1, source: "placeholder, unverified"}
+  spleen:   {mu_logE: 3.5, sd_logE: 0.1, source: "placeholder, unverified"}
+  pancreas: {mu_logE: 3.1, sd_logE: 0.1, source: "placeholder, unverified"}
+  other:    {mu_logE: 3.3, sd_logE: 0.3, source: "placeholder, unverified"}

@@ -1,0 +1,113 @@
+# 사전의 강성 표를 문헌 값에서 '느껴지는 강성' 기준 표로 바꾸면 초기 지도가 어떻게 달라지는지 본다.
+# 실행: python -m explore.felt_map_eval --config configs/felt_map_prior_table.yaml
+# 장면은 configs/pipeline_amos.yaml 과 같다(99개, 문헌 표로 생성). 사전만 바꾼다: 49곳 전부 허용, 지도 설정 동일.
+#   flat               장기 모름
+#   image_felt_table   AMOS 영상의 장기 추론 + 느껴지는 강성 표 (통합 파이프라인이 쓰는 것)
+#   image_literature   AMOS 영상의 장기 추론 + 문헌 표
+#   oracle_felt_table  장기를 정확히 앎 + 느껴지는 강성 표
+name: felt_map_prior_table_single
+scene_seed: 2026121204
+workers: 11
+cache_dir: results/felt_map_pipeline_amos_cache
+base:
+  n_scenes: 99
+  budget: 40
+  validate: true
+  mesh:
+    name: dome
+    params:
+      n: 15
+      size_m: 0.06
+      curvature_radius_m: 0.06
+  scenes:
+    name: fem_valid_scenes
+    params:
+      scene_id_start: 15000
+      scene_params:
+        table_mu_offset:
+          liver: 0.08
+          spleen: -0.07
+          pancreas: 0.06
+        table_sd_scale: 1.5
+        atypical_frac: 0.3
+        atypical_shift: 0.35
+        atypical_shift_sd: 0.1
+        radius_m:
+        - 0.004
+        - 0.012
+        stiffness_ratio:
+        - 2.5
+        - 10.0
+        depth_m:
+        - 0.003
+        - 0.008
+  tissue:
+    name: fem
+    params:
+      mesh_size_m: 0.00075
+      refinement_radius_m: 0.002
+      growth: 1.7
+      n_samples: 4
+      element_order: 1
+      max_dofs: 180000
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+  policy:
+    name: fem_curve_coverage
+  prediction_head:
+    name: fem_residual_curve
+    budget: 40
+  scene_prior:
+    name: segformer_prior
+    params:
+      domain: sim
+  mapper:
+    name: graph_gp
+    params:
+      n_modes: 80
+      background: robust
+      lengthscale_m: 0.016
+      sigma_g: 0.2
+      model_noise: 0.02
+      broad_prob: 0.0
+      single_hypothesis: true
+  contact_region:
+    path: explore/fem_region_dome15.npz
+conditions:
+- name: flat
+  seeds:
+  - 0
+  prior:
+    name: segformer_prior
+    params:
+      mode: flat
+      domain: sim
+- name: image_felt_table
+  seeds:
+  - 0
+  prior:
+    name: rgb_prior
+    params:
+      root: results/pipeline_amos_perception
+      source: organ_view
+      table_path: perception/organ_priors_felt_dome.yaml
+- name: image_literature
+  seeds:
+  - 0
+  prior:
+    name: rgb_prior
+    params:
+      root: results/pipeline_amos_perception
+      source: organ_view
+- name: oracle_felt_table
+  seeds:
+  - 0
+  prior:
+    name: segformer_prior
+    params:
+      mode: oracle
+      domain: sim
+      table_path: perception/organ_priors_felt_dome.yaml

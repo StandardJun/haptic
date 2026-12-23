@@ -1,0 +1,4 @@
+# conda activate haptic
+# python -m pip install -r contact/requirements-fem.txt
+-r ../requirements/base.txt
+scikit-fem==12.0.2

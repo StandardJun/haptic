@@ -1,0 +1,46 @@
+# C 사전 효과 분석(저예산 중심). 목업 조직 기준(결과는 낙관적, docs/mapping/README.md 0절).
+# 미만성 가설 수치(diffuse_*)는 임시값. A의 "병변 시 범위" 표가 나오면 거기서 읽는다(R-002).
+name: mapping_prior
+seeds: [0, 1, 2, 3, 4]
+report_budgets: [0, 1, 2, 3, 5, 10]
+reference: no_prior
+
+base:
+  n_scenes: 100
+  validate: false
+  mesh: {name: mock_grid, params: {size_m: 0.04, n: 20}}
+  prior: {name: mock_prior, params: {mode: uniform}}
+  scenes: {name: mock_scenes}
+  tissue: {name: mock}
+  estimator: {name: hertz_ls}
+  mapper: {name: graph_gp}
+  policy: {name: grid}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+conditions:
+  - name: no_prior              # 기준: 사전 없음, 미만성 가설 없음
+    override:
+      prior: {name: mock_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: uniform               # 장기 모름, 미만성 가설 없음(이전 모델)
+    override:
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: oracle                # 정답 장기, 미만성 가설 없음(이전 모델)
+    override:
+      prior: {name: mock_prior, params: {mode: oracle}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: uniform_diffuse       # 장기 모름 + 미만성 가설(새 기본)
+    override:
+      mapper: {name: graph_gp}
+  - name: oracle_diffuse        # 정답 장기 + 미만성 가설(새 기본)
+    override:
+      prior: {name: mock_prior, params: {mode: oracle}}
+      mapper: {name: graph_gp}
+  - name: oracle_diffuse_shift0.3   # 민감도: 미만성 상승폭을 실제(+0.5)보다 작게 잘못 앎
+    override:
+      prior: {name: mock_prior, params: {mode: oracle}}
+      mapper: {name: graph_gp, params: {diffuse_shift: 0.3}}
+  - name: oracle_diffuse_shift0.8   # 민감도: 실제보다 크게 잘못 앎
+    override:
+      prior: {name: mock_prior, params: {mode: oracle}}
+      mapper: {name: graph_gp, params: {diffuse_shift: 0.8}}

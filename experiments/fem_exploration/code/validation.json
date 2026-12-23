@@ -1,0 +1,67 @@
+{
+  "repo_targeted_tests_passed": 7,
+  "portable_budget_tests_passed": 2,
+  "online_vs_batched_frames": 32,
+  "online_vs_batched_max_error": 0,
+  "first30_outputs_unchanged": true,
+  "standalone40_45_prefix_equal": true,
+  "previous100_recheck_not_new_independent_validation": true,
+  "metric_recomputation": {
+    "budgets": {
+      "40": {
+        "metric_rows": 30000,
+        "metric_recomputation_max_error": {
+          "dice": 0.0,
+          "false_alarm_rate": 0.0,
+          "clean_scene_false_positive": 0.0,
+          "detected": 0.0,
+          "logE_rmse": 0.0
+        },
+        "genuine_unique_allowed_contacts": 40,
+        "original_reference_frames_bitwise_equal": 15000,
+        "first30_probability_scores_bitwise_unchanged": true,
+        "physical_mean_sd_bitwise_unchanged": true
+      },
+      "45": {
+        "metric_rows": 32000,
+        "metric_recomputation_max_error": {
+          "dice": 0.0,
+          "false_alarm_rate": 0.0,
+          "clean_scene_false_positive": 0.0,
+          "detected": 0.0,
+          "logE_rmse": 0.0
+        },
+        "genuine_unique_allowed_contacts": 45,
+        "original_reference_frames_bitwise_equal": 15000,
+        "first30_probability_scores_bitwise_unchanged": true,
+        "physical_mean_sd_bitwise_unchanged": true
+      }
+    },
+    "first40_equal_in_both_deployment_choices": true,
+    "model_selection_after_previous100_scores": false,
+    "new_independent_validation": false,
+    "provenance": "Same genuinely selected prefix; no future measurements enter40-contact output."
+  },
+  "forty_far": "unchanged",
+  "fortyfive_far": "reduced for both priors",
+  "portable_parameter_rebinding": [
+    {
+      "file": "model_40.json",
+      "original_sha256": "5ff69451da14a0451ff7b35d2ab21d44285e6021b17929f7036ed6b2849276cb",
+      "portable_sha256": "3892f500c109a21bdc0e2e4bd8bbd1efa026c4556ee61cfc188d6b4c4368e052",
+      "only_path_and_binding_changes": true
+    },
+    {
+      "file": "model_45.json",
+      "original_sha256": "767d38160a92aebdb778462ea49cb1ce5fb0d71b3e4d48394875405698d74bfe",
+      "portable_sha256": "e0a333547e307934f1249aafc2ca9d438c0a24d41ac9b033887c56e0b7cd47f1",
+      "only_path_and_binding_changes": true
+    },
+    {
+      "file": "residual_120.json",
+      "original_sha256": "b85836dbcf2a3c49e5a1735539f8a333c1fed2ff356616b951df773396cc9964",
+      "portable_sha256": "006b7c9c9a26447ce9db6577020a848438a21691fb6cc3011456475f624869f8",
+      "only_path_and_binding_changes": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+# Optional perception (vision model) stack. Install the GPU-appropriate torch/torchvision build first.
+# Verified here: Python 3.11, torch 2.6.0+cu124, torchvision 0.21.0+cu124 (RTX 4070 SUPER).
+# Keep torch out of this file so another GPU's CUDA build is not replaced.
+-r perception-data.txt
+timm==1.0.31
+transformers==5.15.1
+huggingface-hub==1.28.0
+safetensors==0.8.0

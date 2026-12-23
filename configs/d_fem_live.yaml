@@ -1,0 +1,66 @@
+# 전체 파이프라인을 실제 FEM으로 잇는 실행: Perception(장기 사전) → Exploration(FEM 탐색 정책) → Contact(FEM으로 실제 누르기) → Mapping(강성 지도) → D(판정 모델).
+# 저장해 둔 곡선을 읽지 않는다. 누를 때마다 루트의 contact/fem.py가 푼다.
+# 조건(experiments/fem_exploration 와 같다. 바꾸면 계수가 맞지 않는다)
+#   dome 225점, 접촉 가능 위치 49점, 최대 압입 0.5 mm, FEM mesh_size 0.75 mm, 지도 ℓ 16 mm · σ_g 0.2 · τ 0.02 · robust.
+# 원래 기록과 다른 점: 장면. 원래 장면 생성 값이 폴더에 없어서 새로 뽑는다(scene_seed 2026121101).
+#   그래서 원래 100개 장면 숫자(Dice 0.371/0.382)와 같은 장면에서 잰 값이 아니다.
+#   병변 크기·강성비·배경 값은 서로게이트 실험(configs/d_router_head.yaml)과 같고, 병변 깊이만 3–8 mm로 정했다(2026-12-11).
+#   깊이를 생성기 기본값(5–20 mm)으로 두면 0.5 mm 압입으로 병변이 거의 느껴지지 않아 40회 Dice가 0.12에 그친다.
+# 실행: python -m explore.run_fem_live --config configs/d_fem_live.yaml
+name: d_fem_live
+scene_seed: 2026121101
+seeds: [0, 1, 2, 3, 4]
+report_steps: [5, 10, 20, 30, 40, 45]
+workers: 6
+base:
+  n_scenes: 100
+  budget: 45
+  validate: true
+  mesh:
+    name: dome
+    params: {n: 15, size_m: 0.06, curvature_radius_m: 0.06}
+  scenes:
+    name: fem_valid_scenes
+    params:
+      scene_id_start: 7000
+      scene_params:
+        table_mu_offset: {liver: 0.08, spleen: -0.07, pancreas: 0.06}
+        table_sd_scale: 1.5
+        atypical_frac: 0.3
+        atypical_shift: 0.35
+        atypical_shift_sd: 0.1
+        radius_m: [0.004, 0.012]
+        stiffness_ratio: [2.5, 10.0]
+        depth_m: [0.003, 0.008]
+  tissue:
+    name: fem
+    params: {mesh_size_m: 0.00075, refinement_radius_m: 0.002, growth: 1.7, n_samples: 4, element_order: 1, max_dofs: 180000}
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+  policy:
+    name: fem_curve_coverage
+  contact_region:
+    path: explore/fem_region_dome15.npz
+  prediction_head:
+    name: fem_residual_curve
+    budget: 45
+priors:
+- name: prior
+  override:
+    prior:
+      name: segformer_prior
+      params: {mode: classifier, domain: sim}
+    mapper:
+      name: graph_gp
+      params: {n_modes: 80, background: robust, lengthscale_m: 0.016, sigma_g: 0.2, model_noise: 0.02, broad_prob: 0.0}
+- name: no_prior
+  override:
+    prior:
+      name: segformer_prior
+      params: {mode: flat, domain: sim}
+    mapper:
+      name: graph_gp
+      params: {n_modes: 80, background: robust, lengthscale_m: 0.016, sigma_g: 0.2, model_noise: 0.02, broad_prob: 0.0, diffuse_prob: 0.0}

@@ -1,0 +1,699 @@
+# Hamlyn 문턱용 장면 14개. scripts/make_hamlyn_final_configs.py 가 만든 파일이다. 직접 고치지 않는다.
+#   병변 10개: 평가 장면에 없는 위치(Hamlyn 14 6곳, Hamlyn 19 4곳), 병변 없음 4개(표면마다 2개).
+#   장면 번호가 평가 장면과 달라 배경 강성도 다른 표본이다. 배경을 만드는 값은 평가와 같다.
+base:
+  seed: 0
+  budget: 40
+  validate: true
+  estimator: hertz_ls
+  mapper:
+    name: graph_gp
+    params:
+      n_modes: 80
+      background: robust
+      lengthscale_m: 0.016
+      lengthscale_reference_area_m2: 0.003967998700495269
+      sigma_g: 0.2
+      model_noise: 0.02
+      diffuse_prob: 0.0
+  policy:
+    name: gp_straddle_budget
+    params:
+      horizon: 40
+      kappa_far: 8
+      kappa_end: 1
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+    retry_infeasible_contacts: true
+surfaces:
+  h14_t50_d15:
+    label: Hamlyn 14 · 병변 꼭짓점 50 · 깊이 1.5 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 50
+        radius_m: 0.0045
+        surface_depth_m: 0.0015
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300200
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h14_t82_d30:
+    label: Hamlyn 14 · 병변 꼭짓점 82 · 깊이 3 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 82
+        radius_m: 0.0045
+        surface_depth_m: 0.003
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300201
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h14_t110_d15:
+    label: Hamlyn 14 · 병변 꼭짓점 110 · 깊이 1.5 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 110
+        radius_m: 0.0045
+        surface_depth_m: 0.0015
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300202
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h14_t114_d30:
+    label: Hamlyn 14 · 병변 꼭짓점 114 · 깊이 3 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 114
+        radius_m: 0.0045
+        surface_depth_m: 0.003
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300203
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h14_t142_d15:
+    label: Hamlyn 14 · 병변 꼭짓점 142 · 깊이 1.5 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 142
+        radius_m: 0.0045
+        surface_depth_m: 0.0015
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300204
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h14_t174_d30:
+    label: Hamlyn 14 · 병변 꼭짓점 174 · 깊이 3 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 174
+        radius_m: 0.0045
+        surface_depth_m: 0.003
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300205
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h19_t54_d15:
+    label: Hamlyn 19 · 병변 꼭짓점 54 · 깊이 1.5 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: results/hamlyn19_reconstruction/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 54
+        radius_m: 0.0045
+        surface_depth_m: 0.0015
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300206
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h19_t82_d30:
+    label: Hamlyn 19 · 병변 꼭짓점 82 · 깊이 3 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: results/hamlyn19_reconstruction/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 82
+        radius_m: 0.0045
+        surface_depth_m: 0.003
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300207
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h19_t142_d15:
+    label: Hamlyn 19 · 병변 꼭짓점 142 · 깊이 1.5 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: results/hamlyn19_reconstruction/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 142
+        radius_m: 0.0045
+        surface_depth_m: 0.0015
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300208
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h19_t170_d30:
+    label: Hamlyn 19 · 병변 꼭짓점 170 · 깊이 3 mm
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: results/hamlyn19_reconstruction/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions:
+      - anchor_vertex: 170
+        radius_m: 0.0045
+        surface_depth_m: 0.003
+        stiffness_ratio: 6
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300209
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h14_tclean00:
+    label: Hamlyn 14 · 병변 없음
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions: []
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300300
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h14_tclean01:
+    label: Hamlyn 14 · 병변 없음
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: assets/hamlyn14/expected/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions: []
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300301
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h19_tclean00:
+    label: Hamlyn 19 · 병변 없음
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: results/hamlyn19_reconstruction/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions: []
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300302
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim
+  h19_tclean01:
+    label: Hamlyn 19 · 병변 없음
+    override:
+      n_scenes: 1
+      scene_index: 0
+      mesh:
+        name: surface_npz
+        params:
+          path: results/hamlyn19_reconstruction/hamlyn_new_mesh.npz
+      prior:
+        name: segformer_prior
+        params:
+          mode: flat
+          domain: sim
+      contact_region:
+        interior_only: true
+      synthetic_inclusions: []
+      reconstruction_apparent_ratio: 1.102
+      scenes:
+        name: mock_scenes
+        params:
+          scene_id_start: 300303
+          organs:
+          - liver
+          max_inclusions: 0
+          table_mu_offset:
+            liver: 0.08
+          table_sd_scale: 1.5
+          atypical_frac: 0.3
+          atypical_shift: 0.35
+          atypical_shift_sd: 0.1
+      tissue:
+        name: fem
+        params:
+          thickness_m: 0.04
+          mesh_size_m: 0.001
+          refinement_radius_m: 0.004
+          probe_radius_m: 0.003
+          max_initial_overlap_m: 2.0e-05
+          fixed_support: base
+          n_samples: 4
+      scene_prior:
+        name: segformer_prior
+        params:
+          domain: sim

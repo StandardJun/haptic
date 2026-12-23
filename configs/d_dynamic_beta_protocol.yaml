@@ -1,0 +1,31 @@
+# 실험 전에 고정. 확인용 결과를 보고 후보나 주 지표를 변경하지 않는다.
+name: d_dynamic_beta
+date: '2026-11-21'
+dev_template: configs/baseline.yaml
+confirm_template: configs/mismatch.yaml
+dev_scene_seed: 20261113
+confirm_scene_seed: 2026112102
+n_scenes: 100
+seeds: [0, 1, 2, 3, 4]
+budgets: [5, 10, 20, 40]
+workers: 4
+priors: [prior, no_prior]
+baseline_method: ucb_fixed_1
+reference_method: gp_straddle
+candidates: [ucb_decay_1_0p5, ucb_decay_2_0p5]
+selection_budget: 10
+selection_metric: dice_abn
+selection_rule: 두 사전 조건과 시드의 평균 Dice가 가장 높은 유동 후보 하나를 선택. 정상 장면 오탐이 고정값보다 늘지 않는 후보 우선. 동률이면 후보 목록 순서 우선.
+adoption_rule: 개발용과 별도 확인용 접촉 10회 모두에서 평균 Dice가 고정 beta=1보다 높고, 각 사전 조건의 정상 장면 오탐이 늘지 않을 때만 개선 후보로 판단. 유의성은 주장하지 않는다.
+budget_execution: 예산마다 별도 초기화하고 정확히 해당 예산만큼 실행. 최대 예산 기록의 앞부분을 재사용하지 않는다.
+confirmation_rule: 후보 두 개 중 개발용에서 고른 하나와 고정 beta=1, Straddle만 별도 장면에서 실행. 확인 후 재선택하지 않는다.
+methods:
+  - name: ucb_fixed_1
+    policy: {name: gp_ucb, params: {beta: 1.0}}
+  - name: ucb_decay_1_0p5
+    policy: {name: gp_ucb_budget, params: {beta_start: 1.0, beta_end: 0.5}}
+  - name: ucb_decay_2_0p5
+    policy: {name: gp_ucb_budget, params: {beta_start: 2.0, beta_end: 0.5}}
+  - name: gp_straddle
+    policy: {name: gp_straddle}
+limitations: 서로게이트 및 임시 강성 표·분류기 기준. 이번 정책은 규칙 기반이며 PPO 학습이 아니다. 이전 실험의 확인용 장면은 재사용하지 않는다.

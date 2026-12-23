@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HAPTIC · 클릭 FEM 시뮬레이터</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2f7;color:#192c40;font:15px system-ui,sans-serif}
+main{max-width:1500px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:20px}
+h1{font-size:25px;margin:0 0 6px}p{line-height:1.6;margin:6px 0;color:#52677c}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.card{background:white;border:1px solid #dce4ee;border-radius:16px;overflow:hidden;box-shadow:0 3px 15px #233e5710}
+.bar{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:15px 18px;border-bottom:1px solid #e6edf3}
+.bar{flex-wrap:wrap}.toggleline{display:flex;gap:7px;align-items:center;margin:0;font-size:13px;cursor:pointer}.toggleline input{width:auto;margin:0}.internal-caption{padding:9px 18px;color:#94511e;background:#fff8f0;font-size:12px;line-height:1.6}
+.legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 18px;font-size:12px;color:#52677c}.legend i{display:block;flex:1;min-width:70px;max-width:180px;height:10px;border-radius:6px;background:linear-gradient(90deg,hsl(195 49% 79%),hsl(230 49% 61%),hsl(265 49% 43%))}
+canvas{display:block;width:100%}#organ{height:520px;touch-action:none;cursor:crosshair;background:linear-gradient(#f9fcff,#edf4fa)}
+.pad{padding:18px}label{display:block;margin-bottom:14px;font-weight:600}input{width:100%;accent-color:#26789e;margin-top:10px}
+output{font-variant-numeric:tabular-nums;color:#276d90}.controls{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #c9d7e4;border-radius:8px;background:white;color:#294e6b;padding:9px 14px;cursor:pointer;font:inherit}
+button:hover{background:#edf7fc}button:disabled{opacity:.45;cursor:wait}button.primary{background:#236f96;color:white;border-color:#236f96}
+#status{padding:13px 18px;min-height:52px;background:#f6f9fc;line-height:1.6}#status.error{color:#a03632;background:#fff0ef}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.stat b{display:block;font-size:21px;font-weight:650}.stat span{font-size:12px;color:#6a7f91}
+#curve{height:180px;margin-top:6px}small{display:block;color:#6b7d8e;line-height:1.65}footer{padding-top:16px}.sectiontitle{margin:0 0 14px;font-size:16px}
+.curve-key{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px;font-size:11px;color:#52677c}.curve-key span{display:inline-flex;align-items:center;gap:4px}.curve-key i{display:inline-block}.curve-dot{width:6px;height:6px;border-radius:50%;background:#247497}.curve-line{width:17px;border-top:2px solid #df8a20}.curve-current{width:8px;height:8px;border-radius:50%;background:#dd5347}
+#uncertainty{font-size:13px}
+@media(max-width:1050px){main{padding:12px}.grid{grid-template-columns:minmax(0,1fr) 280px}h1{font-size:21px}.bar{font-size:12px}}
+@media(max-width:740px){.grid{grid-template-columns:1fr}#organ{height:420px}header{display:block}}
+</style>
+<main><header><div><h1>HAPTIC</h1><p>표면 클릭 → FEM 계산 → 선택 부위 확대·변형 재생</p></div></header>
+<div class="grid"><section class="card"><div class="bar"><b id="viewtitle">3D 장기 표면</b><label class="toggleline"><input id="internal" type="checkbox" checked>내부 보기</label><label class="toggleline"><input id="elements" type="checkbox">요소 경계</label><span>드래그: 회전 · Shift+드래그 / 오른쪽 드래그: 이동 · 휠: 확대/축소</span></div>
+<canvas id="organ" aria-label="클릭해서 누를 수 있는 3D 장기 표면"></canvas>
+<div class="internal-caption" id="internalCaption" aria-live="polite">주황색: 입력한 내포물. 클릭은 바깥 표면에 적용됩니다.</div>
+<div class="legend"><b>실제 변위 크기 [mm]</b><span>0</span><i aria-hidden="true"></i><output id="legendMax">계산 전</output><span>파랑: 작음 · 보라: 큼</span></div>
+<div id="status" role="status" aria-live="polite">장기 형상을 불러오고 있습니다…</div>
+<div class="pad"><label>계산 결과 재생 <output id="stepLabel">계산 전</output><input id="step" aria-label="계산 결과 재생 단계" type="range" min="0" max="8" value="0" step="1" disabled></label>
+<div class="controls"><button id="play" disabled>▶ 재생</button><button id="resetView">시점 초기화</button><button id="original">초기 표면</button></div></div></section>
+<aside class="card pad"><h2 class="sectiontitle">누르기 설정</h2><label>목표 깊이 <output id="depthLabel">0.50 mm</output><input id="depth" aria-label="목표 압입 깊이" type="range" min="0.05" max="0.50" value="0.50" step="0.05"></label>
+<label>3D 변형 표시 <output id="gainLabel">1×</output><input id="gain" aria-label="3D 변형 표시 배율" type="range" min="1" max="15" value="1" step="1"></label>
+<small>표시 배율은 3D 그림에만 적용됩니다. 힘과 깊이는 실제 계산값입니다.</small>
+<div class="stats"><div class="stat"><span>선택 지점</span><b id="vertex">—</b></div><div class="stat"><span>현재 깊이 [mm]</span><b id="currentDepth">—</b></div><div class="stat"><span>현재 힘 [mN]</span><b id="currentForce">—</b></div><div class="stat"><span>최대 힘 [mN]</span><b id="peak">—</b></div></div>
+<button class="primary" id="again" disabled>선택 지점 다시 누르기</button>
+<h2 class="sectiontitle" style="margin-top:24px">힘–변위 곡선</h2><canvas id="curve" aria-label="FEM 힘 변위 계산점과 Hertz 피팅 곡선"></canvas>
+<div class="curve-key"><span><i class="curve-dot" aria-hidden="true"></i>FEM 계산값</span><span><i class="curve-line" aria-hidden="true"></i>Hertz 피팅</span><span><i class="curve-current" aria-hidden="true"></i>현재 단계</span></div>
+<p id="apparent">겉보기 강성: —</p><p id="uncertainty">피팅 ±1σ: —</p><small id="fitSd">σ(log₁₀E): —</small>
+<small>표시한 범위는 최소제곱 피팅 잔차와 불확실성 하한에 따른 ±1σ 강성 범위입니다. 메시·물리 모델 오차는 포함하지 않습니다. 겉보기 강성은 내포물 자체의 강성이 아닙니다.</small>
+<hr style="border:0;border-top:1px solid #e5ebf1;margin:18px 0"><small>클릭은 가까운 원본 표면 꼭짓점으로 대응됩니다. 회색 영역은 고정되었거나 접촉 후보에서 제외된 곳입니다. 새 위치는 계산에 수 초 이상 걸릴 수 있습니다.</small>
+</aside></div><footer><small>A의 CT 기반 장기 형상 · B에서 지정한 내부 재료/내포물 · 아래쪽 표면 일부 고정 · 미소 변형 선형 탄성 FEM. 새 접촉은 같은 초기 장면에서 계산하며, 재생 단계는 물리적 시간이 아닙니다.</small></footer></main>
+<script type="module" src="/interactive.mjs"></script></html>

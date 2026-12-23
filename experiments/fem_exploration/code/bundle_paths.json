@@ -1,0 +1,10 @@
+{
+  "models": {
+    "40": "results/d_fem_early_dual_budget_v1/model_40.json",
+    "45": "results/d_fem_early_dual_budget_v1/model_45.json"
+  },
+  "reconstruction": "results/d_fem_early_reconstruction54/model.json",
+  "coverage": "results/d_fem_early_coverage_prefix.json",
+  "metrics": "plot_data",
+  "evidence": "Previous100 recheck, not new independent validation. First30 identical. 45 FAR reduced;40 FAR unchanged."
+}

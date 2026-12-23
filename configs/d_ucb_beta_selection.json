@@ -1,0 +1,167 @@
+{
+  "selected_method": "ucb_beta_1",
+  "selected_beta": 1.0,
+  "primary_budget": 10,
+  "candidates": {
+    "ucb_beta_0p5": {
+      "beta": 0.5,
+      "eligible": true,
+      "score": 0.2658844502904338,
+      "by_prior": {
+        "prior": {
+          "dice_abn": {
+            "mean": 0.2851780207530328,
+            "sd_over_seeds": 0.008386131393291585
+          },
+          "detect_rate": {
+            "mean": 0.853125,
+            "sd_over_seeds": 0.007654655446197431
+          },
+          "clean_fp": {
+            "mean": 0.0,
+            "sd_over_seeds": 0.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0001800478012413534,
+            "sd_over_seeds": 7.423703257936614e-05
+          },
+          "felt_rmse": {
+            "mean": 0.07008383084254186,
+            "sd_over_seeds": 0.0010530017293026237
+          }
+        },
+        "no_prior": {
+          "dice_abn": {
+            "mean": 0.2465908798278348,
+            "sd_over_seeds": 0.012156593109958813
+          },
+          "detect_rate": {
+            "mean": 0.778125,
+            "sd_over_seeds": 0.015309310892394862
+          },
+          "clean_fp": {
+            "mean": 0.0,
+            "sd_over_seeds": 0.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0001279189108448772,
+            "sd_over_seeds": 3.2501692086710104e-05
+          },
+          "felt_rmse": {
+            "mean": 0.07172373869786866,
+            "sd_over_seeds": 0.002105167178657385
+          }
+        }
+      }
+    },
+    "ucb_beta_1": {
+      "beta": 1.0,
+      "eligible": true,
+      "score": 0.28833394442325,
+      "by_prior": {
+        "prior": {
+          "dice_abn": {
+            "mean": 0.31203874205057935,
+            "sd_over_seeds": 0.008593647118208878
+          },
+          "detect_rate": {
+            "mean": 0.728125,
+            "sd_over_seeds": 0.007654655446197431
+          },
+          "clean_fp": {
+            "mean": 0.0,
+            "sd_over_seeds": 0.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.00023484987721890074,
+            "sd_over_seeds": 0.0001108717935594337
+          },
+          "felt_rmse": {
+            "mean": 0.05624461354280234,
+            "sd_over_seeds": 0.0013172925065506825
+          }
+        },
+        "no_prior": {
+          "dice_abn": {
+            "mean": 0.2646291467959207,
+            "sd_over_seeds": 0.01778561206367981
+          },
+          "detect_rate": {
+            "mean": 0.659375,
+            "sd_over_seeds": 0.020728904939721248
+          },
+          "clean_fp": {
+            "mean": 0.0,
+            "sd_over_seeds": 0.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.00021972515380063929,
+            "sd_over_seeds": 4.864049927176698e-05
+          },
+          "felt_rmse": {
+            "mean": 0.05564954802906128,
+            "sd_over_seeds": 0.0009857091983768327
+          }
+        }
+      }
+    },
+    "ucb_beta_2": {
+      "beta": 2.0,
+      "eligible": true,
+      "score": 0.2007194682359072,
+      "by_prior": {
+        "prior": {
+          "dice_abn": {
+            "mean": 0.21878314778062885,
+            "sd_over_seeds": 0.014041249386079134
+          },
+          "detect_rate": {
+            "mean": 0.6625,
+            "sd_over_seeds": 0.028980057798424077
+          },
+          "clean_fp": {
+            "mean": 0.0,
+            "sd_over_seeds": 0.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.0004744340087000073,
+            "sd_over_seeds": 9.030391013332669e-05
+          },
+          "felt_rmse": {
+            "mean": 0.05139990506336697,
+            "sd_over_seeds": 0.0009922221242594422
+          }
+        },
+        "no_prior": {
+          "dice_abn": {
+            "mean": 0.18265578869118557,
+            "sd_over_seeds": 0.009387535765241485
+          },
+          "detect_rate": {
+            "mean": 0.59375,
+            "sd_over_seeds": 0.0369754986443726
+          },
+          "clean_fp": {
+            "mean": 0.0,
+            "sd_over_seeds": 0.0
+          },
+          "false_alarm_rate": {
+            "mean": 0.00047025955342500846,
+            "sd_over_seeds": 0.00013422110860831778
+          },
+          "felt_rmse": {
+            "mean": 0.04865282911135119,
+            "sd_over_seeds": 0.0009136247987621094
+          }
+        }
+      }
+    }
+  },
+  "frozen_at_utc": "2026-11-21T11:09:33.431619+00:00",
+  "dev_config_sha256": "3cf6f0809c23229e7435b8d355b4632c17588e35ed047df29295cb560c54bffa",
+  "dev_curve_sha256": "589c54902206b63a5c765b25e2c0bcaf65e5458c8a1f1894b2c330b7e1a6b154",
+  "protocol_sha256": "3e69e9ba5c638cc5981116eab83792ffd0d78752a29bdbb90abd1b727bf0a12b",
+  "confirmation_config_sha256": "f5aebd261acf206d77a516f080fb73becc28b6b5649f6eb3a519c7e7b2a0d315",
+  "baseline_trajectories_match": true,
+  "development_datasets_match": true
+}

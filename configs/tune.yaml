@@ -1,0 +1,29 @@
+# 지도 하이퍼파라미터 격자 탐색. 튜닝용 장면: 개발용(20261113)·확인용(20261114)·극단(20261115)과 다른 scene_seed.
+# 장면 생성 규칙은 baseline과 같다. 장면마다 무작위 꼭짓점을 누른다(정책 없음).
+name: tune
+scene_seed: 20261116
+contact_seed: 0
+budgets: [5, 10, 20, 40]
+workers: 6
+
+base:
+  n_scenes: 100
+  mesh: {name: dome, params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}}
+  scenes: {name: mock_scenes}
+  tissue: {name: surrogate}
+  estimator: {name: hertz_ls}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+reference_tissue: {name: surrogate, params: {noise_rel: 0.0, noise_abs_N: 0.0}}
+
+priors:
+  - name: prior
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+
+fixed: {background: robust}          # 격자에 없는 지도 설정
+grid:
+  lengthscale_m: [0.004, 0.006, 0.008, 0.012, 0.016, 0.022, 0.03]
+  sigma_g: [0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.45]
+  model_noise: [0.005, 0.01, 0.02, 0.05, 0.1]
+reference: {lengthscale_m: 0.008, sigma_g: 0.3, model_noise: 0.05}   # 지금 기본값(격자에도 들어 있다. 요약 표에 따로 적으려고)

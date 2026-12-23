@@ -1,0 +1,171 @@
+name: d_learned_anomaly_head
+scene_seed: 2026112808
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+budgets:
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+- 13
+- 14
+- 15
+- 16
+- 17
+- 18
+- 19
+- 20
+- 21
+- 22
+- 23
+- 24
+- 25
+- 26
+- 27
+- 28
+- 29
+- 30
+- 31
+- 32
+- 33
+- 34
+- 35
+- 36
+- 37
+- 38
+- 39
+- 40
+workers: 6
+base:
+  n_scenes: 100
+  validate: false
+  mesh:
+    name: dome
+    params:
+      size_m: 0.06
+      n: 31
+      curvature_radius_m: 0.06
+  scenes:
+    name: mock_scenes
+    params:
+      table_mu_offset:
+        liver: 0.08
+        spleen: -0.07
+        pancreas: 0.06
+      table_sd_scale: 1.5
+      atypical_frac: 0.3
+      atypical_shift: 0.35
+      atypical_shift_sd: 0.1
+      radius_m:
+      - 0.004
+      - 0.012
+      stiffness_ratio:
+      - 2.5
+      - 10.0
+  tissue:
+    name: surrogate
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.004
+    max_force_N: 1.0
+reference_tissue:
+  name: surrogate
+  params:
+    noise_rel: 0.0
+    noise_abs_N: 0.0
+methods:
+- name: scheduled_latest
+  policy:
+    name: gp_straddle_first_five_recovery
+    params:
+      explore_contacts: 2
+      focus_until: 5
+      focus_kappa: 1.0
+      pr_after_focus: false
+      info_weight: 0.5
+      early_steps: 10
+      candidate_count: 16
+      spatial_scale_m: 0.016
+      observation_sd: 0.05
+      quadrature_points: 8
+- name: early_router
+  policy:
+    name: state_selector_early_boundary
+    params:
+      variant: probe
+      early_steps: 6
+      early_enter: 0.1
+      early_exit: 0.05
+      max_uncertainty_run: 1
+      probe_boundary_low: 0.05
+- name: late_router
+  policy:
+    name: state_selector_balanced_late
+    params:
+      variant: probe
+      early_steps: 6
+      early_enter: 0.1
+      early_exit: 0.05
+      max_uncertainty_run: 1
+      probe_boundary_low: 0.05
+      recovery_after_obs: 10
+      recovery_gate: state
+      progress_tolerance: 0.0005
+      min_uncovered: 0.2
+      kappa_far: 2.0
+      kappa_end: 2.0
+      horizon: 40
+- name: head_model
+  policy:
+    name: state_selector_early_boundary
+    params:
+      variant: probe
+      early_steps: 6
+      early_enter: 0.1
+      early_exit: 0.05
+      max_uncertainty_run: 1
+      probe_boundary_low: 0.05
+  prediction_head: results/d_anomaly_head_training/models/spatial_l2_0p01_w0p25.json
+priors:
+- name: prior
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+        lengthscale_m: 0.016
+        sigma_g: 0.2
+        model_noise: 0.02
+        broad_prob: 0.0
+- name: no_prior
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: flat
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+        lengthscale_m: 0.016
+        sigma_g: 0.2
+        model_noise: 0.02
+        broad_prob: 0.0
+        diffuse_prob: 0.0

@@ -1,0 +1,14 @@
+{
+ "rule": "perception condition, selected threshold, 40 contacts: lesion scene whose seed-mean Dice is closest to the median over the 32 lesion scenes; seed whose Dice is closest to that scene's seed mean",
+ "case": "h14_a52_d30",
+ "seed": 0,
+ "dice_seed_mean": 0.8148148148148148,
+ "dice_by_seed": {
+  "0": 0.8148148148148148,
+  "1": 0.8148148148148148,
+  "2": 0.8148148148148148
+ },
+ "median_over_scenes": 0.7867177522349935,
+ "min": 0.22826086956521738,
+ "max": 1.0
+}

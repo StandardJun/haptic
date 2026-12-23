@@ -1,0 +1,49 @@
+# 검증: 판정용 배경을 "혹이 아닌 관측"으로 다시 재는 옵션(background: robust)의 효과.
+# 장면은 baseline과 같다(scene_seed 20261113, 생성 규칙을 모델이 아는 조건). 지도 옵션만 다르다.
+name: c_robust_bg
+scene_seed: 20261113
+seeds: [0, 1, 2, 3, 4]
+budgets: [5, 10, 20, 40]
+workers: 6
+
+base:
+  n_scenes: 100
+  validate: false
+  mesh: {name: dome, params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}}
+  scenes: {name: mock_scenes}
+  tissue: {name: surrogate}
+  estimator: {name: hertz_ls}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+reference_tissue: {name: surrogate, params: {noise_rel: 0.0, noise_abs_N: 0.0}}
+
+methods:
+  - {name: grid, policy: {name: grid_geodesic}}
+  - {name: gp_straddle, policy: {name: gp_straddle}}
+
+priors:
+  - name: prior
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp}
+  - name: prior_robust
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp, params: {background: robust}}
+  - name: prior_robust_broad     # + "사전이 이 환자에게 안 맞는다" 가설
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp, params: {background: robust, broad_prob: 0.1}}
+  - name: no_prior
+    override:
+      prior: {name: confusion_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: no_prior_robust
+    override:
+      prior: {name: confusion_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0, background: robust}}
+
+figures:
+  map_scene_ids: [5, 6]
+  map_steps: [0, 10, 40]
+  map_method: gp_straddle

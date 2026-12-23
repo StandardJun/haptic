@@ -1,0 +1,64 @@
+# 어긋남 평가: 장면 생성 규칙이 모델이 아는 것과 다르다. 처음 보는 장면(scene_seed가 baseline과 다름).
+# 모델(지도, 사전)은 baseline과 똑같은 표·미만성 수치·길이 척도를 쓴다. 아래 scenes.params가 "실제"다.
+#   모델이 아는 것                 실제(이 설정의 장면)
+#   장기 평균 3.3 / 3.5 / 3.1      +0.08 / −0.07 / +0.06 어긋남
+#   장기 표준편차 0.1              1.5배
+#   미만성 +0.5, 20%               +0.35 ± 0.10, 30%
+#   혹 반지름 5~10 mm(ℓ = 8 mm)    4~12 mm
+#   혹 강성 3~10배                 2.5~10배
+name: mismatch
+scene_seed: 20261114
+seeds: [0, 1, 2, 3, 4]
+budgets: [5, 10, 20, 40]
+workers: 6
+
+base:
+  n_scenes: 100
+  validate: false
+  mesh: {name: dome, params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}}
+  scenes:
+    name: mock_scenes
+    params:
+      table_mu_offset: {liver: 0.08, spleen: -0.07, pancreas: 0.06}
+      table_sd_scale: 1.5
+      atypical_frac: 0.3
+      atypical_shift: 0.35
+      atypical_shift_sd: 0.1
+      radius_m: [0.004, 0.012]
+      stiffness_ratio: [2.5, 10.0]
+  tissue: {name: surrogate}
+  estimator: {name: hertz_ls}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+reference_tissue: {name: surrogate, params: {noise_rel: 0.0, noise_abs_N: 0.0}}
+
+methods:
+  - {name: grid, policy: {name: grid_geodesic}}
+  - {name: gp_straddle, policy: {name: gp_straddle}}
+
+priors:
+  - name: prior
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp}
+  - name: prior_robust
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp, params: {background: robust}}
+  - name: prior_robust_broad     # + "사전이 이 환자에게 안 맞는다" 가설
+    override:
+      prior: {name: confusion_prior, params: {mode: classifier}}
+      mapper: {name: graph_gp, params: {background: robust, broad_prob: 0.1}}
+  - name: no_prior
+    override:
+      prior: {name: confusion_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: no_prior_robust
+    override:
+      prior: {name: confusion_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0, background: robust}}
+
+figures:
+  map_scene_ids: [5, 6]
+  map_steps: [0, 10, 40]
+  map_method: gp_straddle

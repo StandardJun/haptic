@@ -1,0 +1,52 @@
+{
+  "schema": "haptic-staged-selected-curve-head-v2",
+  "min_contacts": 5,
+  "late_start": 11,
+  "phase": "frozen_before_fresh5000_generation",
+  "sources_training_scene_count": 154,
+  "holdout5000_read": false,
+  "probability_semantics": "Conservative cost-sensitive classification score; not clinical probability",
+  "reference_head_path": "results/d_fem_early_training_contact_subset/wrappers/contact_subset_l2_0p001_w_0p125__observed_at5_memory_then_old.json",
+  "reference_head_sha256": "f91c6ef62d845f3ce4d590ef5aa93a6d17d3bec4301a05564b43bf4b25e0ec65",
+  "geometry_calibration_path": "results/d_fem_early_diagnosis/geometry_calibration.json",
+  "geometry_calibration_sha256": "c4627345c3f394dd76a9b8b34d5cc43ad8b5ac648e606996ff077ce9c16431a9",
+  "curve_calibration_path": "results/d_fem_precision_v2/curve_calibration.npz",
+  "curve_calibration_sha256": "79f1713baefcb5f10612797a346275312ecc7966aa95d8d13bd162d57b7d0ed4",
+  "early": {
+    "path": "results/d_fem_early5_curve_training154/early5_depth3_200.json",
+    "kind": "contact_boost",
+    "power": 2,
+    "agreement": 1,
+    "radius_over_5mm": 0,
+    "sha256": "810465aa624a1dee5cf474fe5cd53aeff5c7ad483b7bad6e0aea9e7825398305"
+  },
+  "late": {
+    "path": "results/d_fem_early_curve_retrained154_models/curve_interaction_cost0.125.json",
+    "kind": "global_mlp81",
+    "power": 4,
+    "agreement": 0.5,
+    "radius_over_5mm": 8,
+    "sha256": "8e0b0fc4a8e7cc6b163c50f683ef363a0029e4eddda11fb856c3b83b33dafb43"
+  },
+  "source_sha256": {
+    "explore/fem_curve_head.py": "2057eceefc009f98c89457274e3260898e5dccdfe4101f5497837b01016d58ec",
+    "explore/fem_curve_features.py": "e7108c01bb454bc55134c9198027302811f2f608f2a86a7cc9ff6cab133df791",
+    "explore/fem_curve_training.py": "6d69f80b97b9e43c74c6cfd06ecdbd3c11a806fbf5a19b9e9a7e1550fefcede1",
+    "explore/fem_curve_boosting.py": "50dd8c9c1943f8d64cbbf47e2cd48233ceeac3f9c3cc688390497ec8119636ae",
+    "explore/fem_contact_curve_training.py": "4e997cd4c4005b981d05ac6603598733284a10d06b90c94cc0d2661030e3eb16",
+    "explore/fem_physics_features.py": "1ea97d19ba9533d64bf90673abbc854056ef5fbf2ff89e3bff19afb397d722ed",
+    "explore/fem_curve_head_v2.py": "d16f38bf09d70c04dc31ecc734db6a2208b4da70648bcf41d340ae4b8d07becb",
+    "explore/fem_curve_retraining.py": "18358aae0d5dfc1a2bd0f33b0297be04196432be382b6bb9f54f10917c6df125",
+    "explore/fem_early5_curve_training.py": "c3f2f673dd7d1302a0e7ad1ebae9725dc3a1cb826dc78cc2e83490640e594ce1",
+    "explore/fem_template_head.py": "eae86831de8e650022549c6ba7f08be1f4dffab8e506d5b2f2c236a8c2a40a60",
+    "explore/anomaly_head.py": "1f0f049a9a68100fd1c739128da2219bf8720b8f07821e652d6a28a5de8bd232",
+    "results/d_fem_early_diagnosis/template_training_v1/template_single_noise_1.json": "b31236d9f4eddac878455d7f1b595170c4fdd68d7459d445550c55b294ac3e73",
+    "explore/fem_calibrated_reconstruction.py": "470d21f5daa4617029b1e2cce559f8d9227fdb75e99657b11ad6659c316d6532",
+    "explore/fem_coverage_policy.py": "7d90fab81488ae9e7f347c90a365e5e75f976025da01e43b81504d85ab7f2864",
+    "mapping/graph_gp.py": "729cf98f125a1fa1fe0c4574b84a9ad1da4a0354a4b1e090122ab4834bc66c02",
+    "haptic/contracts.py": "c287a92bc709085a0cf9ed985dabce554ae3689938e4422f343f5ab290000f7a"
+  },
+  "early_update_mode": "snapshot5",
+  "late_reference_mode": "old_base_without5_memory",
+  "selected_utc": "2026-11-28T14:59:07.362511+00:00"
+}

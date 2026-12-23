@@ -1,0 +1,16 @@
+# 목업 4종으로 에피소드 전 과정을 확인하는 설정. main은 언제나 이 설정으로 돌아야 한다.
+name: smoke
+seed: 0
+n_scenes: 3
+budget: 10
+validate: true  # 매 스텝 규약 검사
+
+mesh: {name: mock_grid, params: {size_m: 0.04, n: 20}}
+prior: {name: mock_prior, params: {mode: uniform}}
+scenes: {name: mock_scenes}
+tissue: {name: mock}
+estimator: {name: hertz_ls}
+mapper: {name: mock_nearest}
+policy: {name: grid}
+
+press: {max_depth_m: 0.004, max_force_N: 1.0}

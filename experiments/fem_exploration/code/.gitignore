@@ -1,0 +1,11 @@
+# Small frozen inference assets only; full FEM data/cache banks are not versioned.
+!results/
+!results/**/
+!results/**/*.json
+!results/**/*.py
+!results/d_fem_early_training_contact_subset/models/
+!results/d_fem_early_training_contact_subset/models/*.json
+!results/d_fem_precision_v2/curve_calibration.npz
+!demo_expected.npz
+__pycache__/
+*.pyc

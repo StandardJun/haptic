@@ -1,0 +1,11 @@
+{
+  "note": "임시 혼동 행렬(대각 0.8). 실제 분류기 결과가 아니다. 실제 결과는 confusion.json.",
+  "source": "placeholder, unverified",
+  "labels": ["liver", "spleen", "pancreas", "other"],
+  "rows_true_cols_pred": [
+    [0.80, 0.07, 0.06, 0.07],
+    [0.07, 0.80, 0.06, 0.07],
+    [0.06, 0.07, 0.80, 0.07],
+    [0.07, 0.07, 0.06, 0.80]
+  ]
+}

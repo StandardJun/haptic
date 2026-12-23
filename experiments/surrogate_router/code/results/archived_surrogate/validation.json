@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-28",
+  "tests_passed": 238,
+  "tests_deselected": 1,
+  "excluded_test": "tests/test_mapping_graph_gp.py::test_fit_hyper_smoke",
+  "exclusion": "Existing upstream macOS multiprocessing spawn does not inherit global _DATA; previous same-source reproduction retained.",
+  "raw_rows": 164000,
+  "prefix": {
+    "preserved_through_contact": 10,
+    "n_paired_scene_steps": 11000,
+    "numeric_fields": [
+      "n_inclusions",
+      "felt_rmse",
+      "dice",
+      "detected",
+      "felt_dice",
+      "auroc",
+      "sd_coverage",
+      "false_alarm_rate",
+      "logE_rmse",
+      "clean_scene_false_positive",
+      "n_pred_abnormal",
+      "n_gt_abnormal",
+      "n_felt_abnormal"
+    ],
+    "tolerance": 1e-12
+  },
+  "prediction_invariants": {
+    "preserved_through_contact": 40,
+    "n_paired_scene_steps": 41000,
+    "invariant_fields": [
+      "logE_rmse",
+      "felt_rmse",
+      "sd_coverage",
+      "n_inclusions",
+      "n_gt_abnormal",
+      "n_felt_abnormal"
+    ],
+    "n_clean_scene_steps_checked": 11890,
+    "clean_scene_fp_never_increased": true,
+    "tolerance": 1e-12
+  },
+  "trace": {
+    "n_decisions": 120000,
+    "n_episodes": 3000,
+    "identical_trace_through_contact": 40,
+    "full_trace_pairs_verified": 40000,
+    "prefix_trace_pairs_verified": 10000,
+    "per_method": {
+      "early_router": {
+        "n_decisions": 40000,
+        "n_episodes": 1000,
+        "mode_counts": {
+          "coverage": 15717,
+          "uncertainty": 5246,
+          "boundary": 19037
+        },
+        "reason_counts": {
+          "empty_map": 1000,
+          "broad_model_uncertainty": 4491,
+          "remaining_spatial_gaps": 14713,
+          "early_patience_probe": 666,
+          "probe_recovery": 472,
+          "ambiguous_abnormal_boundary": 18371,
+          "stagnation_escape": 285,
+          "confident_map_with_unobserved_space": 2
+        },
+        "mean_switches_per_episode": 4.192
+      },
+      "late_router": {
+        "n_decisions": 40000,
+        "n_episodes": 1000,
+        "mode_counts": {
+          "coverage": 15263,
+          "uncertainty": 5160,
+          "recovery": 2880,
+          "boundary": 16697
+        },
+        "reason_counts": {
+          "empty_map": 1000,
+          "broad_model_uncertainty": 4436,
+          "remaining_spatial_gaps": 14260,
+          "late_budget_state_recovery": 2880,
+          "early_patience_probe": 666,
+          "probe_recovery": 472,
+          "ambiguous_abnormal_boundary": 16031,
+          "stagnation_escape": 253,
+          "confident_map_with_unobserved_space": 2
+        },
+        "mean_switches_per_episode": 8.25
+      },
+      "head_model": {
+        "n_decisions": 40000,
+        "n_episodes": 1000,
+        "mode_counts": {
+          "coverage": 15717,
+          "uncertainty": 5246,
+          "boundary": 19037
+        },
+        "reason_counts": {
+          "empty_map": 1000,
+          "broad_model_uncertainty": 4491,
+          "remaining_spatial_gaps": 14713,
+          "early_patience_probe": 666,
+          "probe_recovery": 472,
+          "ambiguous_abnormal_boundary": 18371,
+          "stagnation_escape": 285,
+          "confident_map_with_unobserved_space": 2
+        },
+        "mean_switches_per_episode": 4.192
+      }
+    }
+  },
+  "aggregate": {
+    "n_raw_rows": 164000,
+    "n_aggregate_values_checked": 21320
+  },
+  "model_sha256": "9fca90232e4083a0b9ebc051da1a7da59564b42a849cbea14eca77a7c6adc56d",
+  "independent_audits": {
+    "source_and_training": "Frozen source/model/archive hashes checked; train normalization recomputed exactly; scene split verified",
+    "raw_trajectories": "All 40,000 paired trace rows identical across every field except method",
+    "statistics": "All 96 paired mean differences and 5,000-draw interval endpoints independently reproduced from raw CSV"
+  },
+  "publication": "Local only; no push/PR/merge"
+}

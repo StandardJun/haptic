@@ -1,0 +1,21 @@
+name: contact_view
+seed: 0
+size_m: 0.06
+surface_n: 9
+curvature_radius_m: 0.09
+background_E_Pa: 3000.0
+inclusion:
+  center_m: [0.0, 0.0, -0.011]
+  radius_m: 0.006
+  E_Pa: 15000.0
+max_depth_m: 0.0005
+max_force_N: 10.0
+frames: 13
+fem:
+  thickness_m: 0.04
+  probe_radius_m: 0.005
+  poisson_ratio: 0.45
+  mesh_size_m: 0.00075
+  refinement_radius_m: 0.003
+  growth: 1.5
+  element_order: 1

@@ -1,0 +1,80 @@
+# 통합 파이프라인: 한 가지 데이터(합성 dome 장면)에서 인지 → 메시 → 탐색 → 접촉 → 강성 지도 → 판정을 끝까지 돌린다.
+#   Perception: 장면 표면을 RGB로 렌더 → SegFormer-B0 검출·분할(학습된 가중치, 영상 전체 추론) → 마스크를 메시 꼭짓점으로 옮김
+#           → 접촉 영역(D로), 장기 확률 + 문헌 강성 표(C로)
+#   Exploration: FEM용 탐색 정책(fem_curve_coverage)이 Perception 영역 안에서 누를 곳을 고름
+#   Contact: FEM(contact/fem.py)이 누를 때마다 힘–변위 곡선을 계산, hertz_ls로 국소 강성 추정
+#   C 기준: graph_gp가 강성 지도를 갱신
+#   Exploration: FEM용 판정 모델(fem_residual_curve)이 이상 영역과 보정된 강성 지도를 냄
+# 실행: python -m explore.run_pipeline --config configs/pipeline.yaml
+#       (가중치가 results/ 아래에 있어야 한다. README "RGB를 입력으로 사용하는 간 접촉 에피소드"의 드라이브 링크)
+# 조건(바꾸면 학습된 계수가 맞지 않는다): dome 225점, 접촉 후보 49점, FEM mesh_size 0.75 mm, 최대 압입 0.5 mm,
+#   지도 ℓ 16 mm (기준 Dome의 삼각형 면적 합 0.003967998700495269 m²) · σ_g 0.2 · τ 0.02 · robust.
+#   다른 표면의 Graph GP 상관 길이는 입력 삼각형 면적 합의 제곱근에 비례한다.
+# 장면: 모두 간(영상에 장기 종류 정보가 없고 인식 모델이 이 표면을 간으로 분류한다), 병변 0·1·2개가 같은 수,
+#   병변 반지름 4–12 mm, 윗면 깊이 3–8 mm, 강성비 2.5–10배. 다른 실험에 쓴 적 없는 장면(scene_seed 2026121201, 번호 12000–12099).
+# 비교 조건
+#   rgb      = 전체 연결. 접촉 영역과 장기 사전이 모두 영상 추론에서 온다.
+#   no_a     = A 없이. 49점 전부 허용, 장기 사전 없음(flat).
+name: pipeline
+scene_seed: 2026121201
+seeds: [0, 1, 2, 3, 4]
+report_steps: [5, 10, 20, 30, 40]
+workers: 6
+perception:
+  root: results/pipeline_perception
+  candidate_region: explore/fem_region_dome15.npz
+base:
+  n_scenes: 100
+  budget: 40
+  validate: true
+  mesh:
+    name: dome
+    params: {n: 15, size_m: 0.06, curvature_radius_m: 0.06}
+  scenes:
+    name: fem_valid_scenes
+    params:
+      scene_id_start: 12000
+      organs: [liver]
+      scene_params:
+        table_mu_offset: {liver: 0.08, spleen: -0.07, pancreas: 0.06}
+        table_sd_scale: 1.5
+        atypical_frac: 0.3
+        atypical_shift: 0.35
+        atypical_shift_sd: 0.1
+        radius_m: [0.004, 0.012]
+        stiffness_ratio: [2.5, 10.0]
+        depth_m: [0.003, 0.008]
+  tissue:
+    name: fem
+    params: {mesh_size_m: 0.00075, refinement_radius_m: 0.002, growth: 1.7, n_samples: 4, element_order: 1, max_dofs: 180000}
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+  policy:
+    name: fem_curve_coverage
+  prediction_head:
+    name: fem_residual_curve
+    budget: 40
+priors:
+- name: rgb
+  override:
+    prior:
+      name: rgb_prior
+      params: {root: results/pipeline_perception}
+    contact_region:
+      path: results/pipeline_perception/scene_{scene_id}/region.npz
+    mapper:
+      name: graph_gp
+      params: {n_modes: 80, background: robust, lengthscale_m: 0.016, lengthscale_reference_area_m2: 0.003967998700495269, sigma_g: 0.2, model_noise: 0.02, broad_prob: 0.0}
+- name: no_a
+  override:
+    prior:
+      name: segformer_prior
+      params: {mode: flat, domain: sim}
+    contact_region:
+      path: explore/fem_region_dome15.npz
+    mapper:
+      name: graph_gp
+      params: {n_modes: 80, background: robust, lengthscale_m: 0.016, lengthscale_reference_area_m2: 0.003967998700495269, sigma_g: 0.2, model_noise: 0.02, broad_prob: 0.0, diffuse_prob: 0.0}

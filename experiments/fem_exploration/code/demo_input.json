@@ -1,0 +1,1670 @@
+{
+  "provenance": "Actual TRAIN1001 selected45 curves only; no truth supplied to inference",
+  "mesh": {
+    "name": "dome",
+    "params": {
+      "n": 15,
+      "size_m": 0.06,
+      "curvature_radius_m": 0.06
+    }
+  },
+  "prior": {
+    "organ_probs": {
+      "liver": 0.02564102564102564,
+      "spleen": 0.9230769230769231,
+      "pancreas": 0.05128205128205128,
+      "other": 0.0
+    },
+    "mu_logE": {
+      "liver": 3.7576,
+      "spleen": 4.1244,
+      "pancreas": 3.6136,
+      "other": 3.8942
+    },
+    "sd_logE": {
+      "liver": 0.0662,
+      "spleen": 0.0795,
+      "pancreas": 0.0882,
+      "other": 0.2283
+    },
+    "abnormal_ratio": 2.0,
+    "source": "Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484; abdominal organs composite); 3T kidney MRE 2025 (https://doi.org/10.1097/MD.0000000000046167); Rouviere et al. 2006 (https://doi.org/10.1148/radiol.2402050606); Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484); Venkatesh et al. 2008 (https://doi.org/10.2214/AJR.07.3123); Singh et al. 2015 (https://doi.org/10.1016/j.cgh.2014.09.046); Shi et al. 2015 (https://doi.org/10.1002/jmri.24572); Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484); 3T MRE healthy pancreas 2025 (https://doi.org/10.4103/njcp.njcp_192_25); Shi et al. 2018 (https://doi.org/10.1007/s00330-017-5062-y); Talwalkar et al. 2009 (https://doi.org/10.2214/AJR.07.3504); Dittmann et al. 2017 (https://doi.org/10.1002/mrm.26484); Obrzut et al. 2023 (https://doi.org/10.26044/ecr2023/C-23243); Luekiatphaisan & Tanpowpong 2024 (https://doi.org/10.4103/jmu.jmu_171_23); Venkatesh et al. 2008 (https://doi.org/10.2214/AJR.07.3123; liver malignant cutoff 5.0/2.3=2.17x); Hennedige et al. 2016 (https://doi.org/10.1007/s00330-015-3835-8); Shi et al. 2018 (https://doi.org/10.1007/s00330-017-5062-y; pancreas PDAC median ratio 2.45x vs benign MFP 1.40x, cutoff 1.51x); classifier(sim): SegFormer-B0 (adaptation_seed311, sha256:dea62e9d86e0, DSAD test 8 surgeries / AMOS test 4 subjects)"
+  },
+  "mapper": {
+    "name": "graph_gp",
+    "params": {
+      "n_modes": 80,
+      "background": "robust",
+      "lengthscale_m": 0.016,
+      "sigma_g": 0.2,
+      "model_noise": 0.02,
+      "broad_prob": 0.0
+    }
+  },
+  "allowed_vertices": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "observations": [
+    {
+      "vertex_id": 98,
+      "logE_hat": 4.170172901294647,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 139,
+      "logE_hat": 4.168091082713685,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 63,
+      "logE_hat": 4.1489596619587665,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 147,
+      "logE_hat": 4.275147546872275,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 41,
+      "logE_hat": 4.183173683605972,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 186,
+      "logE_hat": 4.195323451056528,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 167,
+      "logE_hat": 4.183066646835388,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 35,
+      "logE_hat": 4.1507246556468855,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 192,
+      "logE_hat": 4.232094847146819,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 53,
+      "logE_hat": 4.162185539931358,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 110,
+      "logE_hat": 4.162068026205517,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 107,
+      "logE_hat": 4.15727812508725,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 32,
+      "logE_hat": 4.148603342693929,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 81,
+      "logE_hat": 4.158501975892774,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 49,
+      "logE_hat": 4.148941732907843,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 39,
+      "logE_hat": 4.166328774581492,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 169,
+      "logE_hat": 4.183188546485877,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 141,
+      "logE_hat": 4.173374754601133,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 77,
+      "logE_hat": 4.150772297612461,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 117,
+      "logE_hat": 4.212230256165842,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 137,
+      "logE_hat": 4.1663271191098445,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 112,
+      "logE_hat": 4.169033894795744,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 51,
+      "logE_hat": 4.15463789814129,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 37,
+      "logE_hat": 4.157200003089775,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 65,
+      "logE_hat": 4.152997510246351,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 94,
+      "logE_hat": 4.156097069774136,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 123,
+      "logE_hat": 4.16192846556892,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 183,
+      "logE_hat": 4.190804453812945,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 153,
+      "logE_hat": 4.174047845142646,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 155,
+      "logE_hat": 4.177543932537531,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 42,
+      "logE_hat": 4.191794508958023,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 33,
+      "logE_hat": 4.1478006427190275,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 47,
+      "logE_hat": 4.147823792946995,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 177,
+      "logE_hat": 4.230567363558794,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 182,
+      "logE_hat": 4.191693800121632,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 171,
+      "logE_hat": 4.1878471142965035,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 184,
+      "logE_hat": 4.1911857596978255,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 48,
+      "logE_hat": 4.147761152277922,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 168,
+      "logE_hat": 4.182360065854012,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 68,
+      "logE_hat": 4.163644081450478,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 34,
+      "logE_hat": 4.148743915572665,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 62,
+      "logE_hat": 4.1487727430513575,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 152,
+      "logE_hat": 4.174190993719905,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 162,
+      "logE_hat": 4.244876761385147,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    },
+    {
+      "vertex_id": 78,
+      "logE_hat": 4.151455688704527,
+      "sd_logE": 0.02,
+      "method": "hertz_ls"
+    }
+  ],
+  "presses": [
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 98,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.00355482534798416,
+        0.010652671779318808,
+        0.01959441744525617
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.01959441744525617,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 139,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0035260403403851366,
+        0.010633742108019605,
+        0.019485557881926796
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019485557881926796,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 63,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0032987082256048694,
+        0.010137469711813453,
+        0.018681010886403764
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018681010886403764,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 147,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0042821921109379366,
+        0.013374322625391321,
+        0.025103191593949484
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.025103191593949484,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 41,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0034979602631933756,
+        0.011031660102341516,
+        0.02019149705314174
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.02019149705314174,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 186,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0037101335096929072,
+        0.011146311518292394,
+        0.020850568700125794
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.020850568700125794,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 167,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003497267427798088,
+        0.01102916119283349,
+        0.020186369134715488
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.020186369134715488,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 35,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003286962907703897,
+        0.010142182556287049,
+        0.01878183780919699
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.01878183780919699,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 192,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0038634616947786373,
+        0.01254574586559769,
+        0.022500775510170903
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.022500775510170903,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 53,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003450166328129052,
+        0.01047167490454875,
+        0.019237865194254855
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019237865194254855,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 110,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003475232668533699,
+        0.010450947100913427,
+        0.019237397397867204
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019237397397867204,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 107,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0033635273789381025,
+        0.010298294801569621,
+        0.019061248472602186
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019061248472602186,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 32,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003127403314454718,
+        0.010177418248959689,
+        0.01867186647922734
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.01867186647922734,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 81,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0034380169058553633,
+        0.010359590327538899,
+        0.019084984559860886
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019084984559860886,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 49,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003298616554054305,
+        0.010137115164001162,
+        0.018680196315549326
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018680196315549326,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 39,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0034390711370075214,
+        0.010570143758566915,
+        0.019431815645498136
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019431815645498136,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 169,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0036079760076171805,
+        0.010951366756192188,
+        0.020214950248734268
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.020214950248734268,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 141,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0035917122107378373,
+        0.010752736895707814,
+        0.019725815093735784
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019725815093735784,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 77,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0032872146597793172,
+        0.010143157234168032,
+        0.01878399433666202
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.01878399433666202,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 117,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0038297747603699677,
+        0.01156969077932878,
+        0.021693988448502243
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.021693988448502243,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 137,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0034390619860848815,
+        0.010570115211616235,
+        0.019431734419285952
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019431734419285952,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 112,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0035476833172359734,
+        0.010620327343177917,
+        0.01954509620217713
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.01954509620217713,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 51,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0033722642796981963,
+        0.01026536282436662,
+        0.018924065732279897
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018924065732279897,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 37,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003363105417369132,
+        0.010296609848511728,
+        0.019057693670756454
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019057693670756454,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 65,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003372085015880291,
+        0.01023713156687447,
+        0.018844610903400325
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018844610903400325,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 94,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0034070176020589093,
+        0.010310773452023383,
+        0.018977338198232805
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018977338198232805,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 123,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003448841666229608,
+        0.010466428549049011,
+        0.019225825683637014
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019225825683637014,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 183,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003588543052704553,
+        0.011217147122931086,
+        0.0205493815122279
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.0205493815122279,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 153,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0035298349971670485,
+        0.010765818997061518,
+        0.019771348593541273
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019771348593541273,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 155,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0036037184674069414,
+        0.010824272371046302,
+        0.019937969773297516
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019937969773297516,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 42,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003516586555719799,
+        0.011297490957743421,
+        0.020581906945081583
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.020581906945081583,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 33,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0031966251161445703,
+        0.010127730718328249,
+        0.018639770918553535
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018639770918553535,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 47,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0031967598246482377,
+        0.010128224140769585,
+        0.01864079670066237
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.01864079670066237,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 177,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003924328743338382,
+        0.012428821971938533,
+        0.02244711996933327
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.02244711996933327,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 182,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003515990238388281,
+        0.011295077708159426,
+        0.02057698033273885
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.02057698033273885,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 171,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003679391570031229,
+        0.011027951468912,
+        0.020449303153543326
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.020449303153543326,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 184,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0036355891626533026,
+        0.011143993608067643,
+        0.020604167109156524
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.020604167109156524,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 48,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0032556354634979113,
+        0.01012805975150198,
+        0.018625983232766877
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018625983232766877,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 168,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003563042638640526,
+        0.01096846316851538,
+        0.020163081048526234
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.020163081048526234,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 68,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003484534785176061,
+        0.01051228349538461,
+        0.01929527286366768
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.01929527286366768,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 34,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.003246160830317226,
+        0.010121901809990834,
+        0.018687263904188914
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018687263904188914,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 62,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0032463172050848166,
+        0.01012251256994187,
+        0.018688549013748005
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018688549013748005,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 152,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.00347384780762179,
+        0.010766739434280938,
+        0.019790296101288823
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.019790296101288823,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 162,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.004062606193922127,
+        0.01268126490040361,
+        0.02328693835610594
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.02328693835610594,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    },
+    {
+      "command": {
+        "scene_id": 1001,
+        "vertex_id": 78,
+        "max_depth_m": 0.0005,
+        "max_force_N": 1.0
+      },
+      "depth_m": [
+        0.0,
+        0.00016666666666666666,
+        0.0003333333333333333,
+        0.0005
+      ],
+      "force_N": [
+        0.0,
+        0.0033356404815844906,
+        0.010186693718495793,
+        0.018790248776724673
+      ],
+      "contact_ok": true,
+      "peak_force_N": 0.018790248776724673,
+      "probe_radius_m": 0.005,
+      "poisson_ratio": 0.45,
+      "backend": "fem"
+    }
+  ]
+}

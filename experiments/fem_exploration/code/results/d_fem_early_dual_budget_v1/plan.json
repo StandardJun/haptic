@@ -1,0 +1,33 @@
+{
+  "scope": "Maintain separate40/45 deployment choices with identical first40 paths. Lower false alarms while preserving early5/10 Dice and detection. Existing A/B/C/metrics/data immutable.",
+  "training": "Existing TRAIN154 weights only; no new FEM or retraining planned for this bounded iteration.",
+  "selection": "DEV200 only. Strict early5/10 Dice and detection retention, nonincreasing FAR and clean FP at5/10/40/45 for both priors. Compare40 and45 endpoints separately. If no strict candidate exists report the tradeoff.",
+  "candidate_families": [
+    "Connected-component confirmation using classifier scores and selected-measurement support",
+    "Agreement with existing conservative classifier"
+  ],
+  "limits": {
+    "min_component_sizes": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "strong_score_thresholds": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ],
+    "local_contact_score_thresholds": [
+      0,
+      0.5,
+      0.7,
+      0.9
+    ]
+  },
+  "comparison": "Frozen candidate on previous100, labelled recheck rather than new independent validation. No selection on this cohort.",
+  "user_requirements": "Both40 and45 versions/results must be retained; do not replace40 with45."
+}

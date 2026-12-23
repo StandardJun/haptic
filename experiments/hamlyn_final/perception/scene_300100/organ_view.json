@@ -1,0 +1,14 @@
+{
+ "scene_id": 300100,
+ "surface": "h14",
+ "status": "ok",
+ "detector": "segformer_b0",
+ "frame": "assets/hamlyn_frames/hamlyn_14/frame.png",
+ "label": "liver",
+ "probabilities": [
+  0.9999885077021864,
+  1.1071361988751868e-06,
+  1.991734292055877e-06,
+  8.393427322741532e-06
+ ]
+}

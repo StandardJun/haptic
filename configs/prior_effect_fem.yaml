@@ -1,0 +1,68 @@
+# 장기 사전이 초기 탐색(누르기 전 ~ 10회)에서 강성 지도를 얼마나 돕는지, 실제 FEM 파이프라인에서 잰다.
+# 실행: python -m explore.prior_effect_fem --config configs/prior_effect_fem.yaml
+# 사전 정보만 바꾼다. 나머지는 모든 조건이 같다:
+#   접촉 영역 49점 전부 허용, 지도 설정 동일(미만성 가설 포함), 같은 정책·판정 모델, 같은 장면, 누를 때마다 실제 FEM.
+# 장면: 간·비장·췌장이 같은 수(configs/pipeline.yaml 과 달리 장기를 섞는다). 다른 실험에 쓴 적 없는 장면(scene_seed 2026121202, 번호 13000–13098).
+#   배경 강성은 문헌 표에서 조금 어긋나게 뽑는다(table_mu_offset, table_sd_scale, atypical). 사전이 완벽히 맞는 조건이 아니다.
+# 사전 조건
+#   flat        장기를 모른다(장기 평균, 표준편차 1.0)
+#   oracle      장기를 정확히 안다(사전의 상한)
+#   classifier  SegFormer 테스트 혼동 행렬에서 뽑은 인식 결과(가끔 틀린다). 시드마다 다르게 뽑힌다
+#   image       장면 영상을 실제 SegFormer로 추론한 장기 확률. dome 영상은 모두 간으로 분류되므로
+#               간 장면에서는 맞고 비장·췌장 장면에서는 "장기를 틀리게 아는" 경우가 된다
+name: prior_effect_fem
+scene_seed: 2026121202
+workers: 10
+perception_root: results/prior_effect_perception
+cache_dir: results/prior_effect_fem_cache
+base:
+  n_scenes: 99
+  budget: 40
+  validate: true
+  mesh:
+    name: dome
+    params: {n: 15, size_m: 0.06, curvature_radius_m: 0.06}
+  scenes:
+    name: fem_valid_scenes
+    params:
+      scene_id_start: 13000
+      scene_params:
+        table_mu_offset: {liver: 0.08, spleen: -0.07, pancreas: 0.06}
+        table_sd_scale: 1.5
+        atypical_frac: 0.3
+        atypical_shift: 0.35
+        atypical_shift_sd: 0.1
+        radius_m: [0.004, 0.012]
+        stiffness_ratio: [2.5, 10.0]
+        depth_m: [0.003, 0.008]
+  tissue:
+    name: fem
+    params: {mesh_size_m: 0.00075, refinement_radius_m: 0.002, growth: 1.7, n_samples: 4, element_order: 1, max_dofs: 180000}
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.0005
+    max_force_N: 1.0
+  policy:
+    name: fem_curve_coverage
+  contact_region:
+    path: explore/fem_region_dome15.npz
+  prediction_head:
+    name: fem_residual_curve
+    budget: 40
+  mapper:
+    name: graph_gp
+    params: {n_modes: 80, background: robust, lengthscale_m: 0.016, sigma_g: 0.2, model_noise: 0.02, broad_prob: 0.0}
+conditions:
+- name: flat
+  seeds: [0]
+  prior: {name: segformer_prior, params: {mode: flat, domain: sim}}
+- name: oracle
+  seeds: [0]
+  prior: {name: segformer_prior, params: {mode: oracle, domain: sim}}
+- name: classifier
+  seeds: [0, 1, 2, 3, 4]
+  prior: {name: segformer_prior, params: {mode: classifier, domain: sim}}
+- name: image
+  seeds: [0]
+  prior: {name: rgb_prior, params: {root: results/prior_effect_perception}}

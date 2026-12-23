@@ -1,0 +1,16 @@
+{
+  "schema": "haptic-latent-coverage-prefix-v1",
+  "first5": [
+    98,
+    139,
+    63,
+    147,
+    41
+  ],
+  "template_path": "results/d_fem_early_diagnosis/template_training_v1/template_single_noise_1.json",
+  "template_sha256": "b31236d9f4eddac878455d7f1b595170c4fdd68d7459d445550c55b294ac3e73",
+  "mesh_fingerprint": "048f5b7fc64e87d2c521b44f05fec1ea9ca0d3d6315fe5a4f19acd15d5259c3c",
+  "design": "Greedy maximum one-contact coverage of all4755 geometry-contained latent spheres; no online ground truth or bank",
+  "train_source54": true,
+  "fresh5000_read": false
+}

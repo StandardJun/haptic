@@ -1,0 +1,18 @@
+{
+  "schema": "haptic-dual-budget-residual-head-v1",
+  "base_path": "results/d_fem_early_area_v1/selected_memory.json",
+  "base_sha256": "80ec7be45e436be76ba29d7a6ef20c5676b7e99b9a4d1991b2734eb32e49bc38",
+  "residual_model_path": "results/d_fem_early_dual_budget_v1/residual_120.json",
+  "residual_model_sha256": "006b7c9c9a26447ce9db6577020a848438a21691fb6cc3011456475f624869f8",
+  "max_contacts": 45,
+  "power": 3,
+  "weight": 0.3,
+  "ramp_start": 30,
+  "ramp_end": 40,
+  "source_sha256": {
+    "explore/fem_residual_curve_head.py": "1bf2d726cb51465bfcc5bd883dd51541b4a0860861ff0a5cdd799720f43082a7"
+  },
+  "selection_data": "DEV200 only, both priors,seed0; selected before previous100 scores read",
+  "semantics": "Classification score, not calibrated probability; first30 predictions exactly unchanged. Correction trained through40;45 is an evaluated extension.",
+  "no_previous100_model_selection": true
+}

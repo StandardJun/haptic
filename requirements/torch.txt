@@ -1,0 +1,5 @@
+# PyTorch is only needed for the perception models (SegFormer etc.). Install the build that matches your GPU
+# after requirements/base.txt, for example:
+#   CPU:        pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+#   CUDA 12.8:  pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128   (needed for RTX 50xx)
+#   CUDA 12.6:  pip install "torch<=2.14" torchvision --index-url https://download.pytorch.org/whl/cu126   (Pascal GPUs)

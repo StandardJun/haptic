@@ -1,0 +1,47 @@
+{
+  "selected_utc": "2026-11-28T16:15:23.103151+00:00",
+  "model40_sha256": "5ff69451da14a0451ff7b35d2ab21d44285e6021b17929f7036ed6b2849276cb",
+  "model45_sha256": "767d38160a92aebdb778462ea49cb1ce5fb0d71b3e4d48394875405698d74bfe",
+  "residual_weights_sha256": "b85836dbcf2a3c49e5a1735539f8a333c1fed2ff356616b951df773396cc9964",
+  "selected_development_parameters": {
+    "trees": 120,
+    "power": 3,
+    "weight": 0.3,
+    "ramp_start": 30,
+    "ramp_end": 40,
+    "model_path": "/Users/sunayoon/Documents/Codex/HAPTIC-fem-early-detection/results/d_fem_early_dual_budget_v1/residual_120.json",
+    "values": {
+      "(0, 40)": {
+        "dice": 0.38818665539633235,
+        "far": 0.00024504572970523525,
+        "detected": 0.8560606060606061
+      },
+      "(0, 45)": {
+        "dice": 0.3967156397225825,
+        "far": 0.00023989408472572006,
+        "detected": 0.8560606060606061
+      },
+      "(1, 40)": {
+        "dice": 0.38639484936154894,
+        "far": 0.00021786963308961793,
+        "detected": 0.8484848484848485
+      },
+      "(1, 45)": {
+        "dice": 0.39849683247280787,
+        "far": 0.00023989408472572006,
+        "detected": 0.8560606060606061
+      }
+    },
+    "pass": true,
+    "far_reduction": 0.0020194562686370876,
+    "dice_gain": 0.01639229245028878
+  },
+  "selection_scope": "DEV200, no previous100 scores inspected. Existing previous100 capture runs the old reference only, independently of this selection.",
+  "protected_prefix_contacts": 30,
+  "paired_budgets": [
+    40,
+    45
+  ],
+  "development_limits": "At40 no_prior FAR gain is only about0.2percent relative; small development gain may not repeat.",
+  "independent_final_validation": false
+}

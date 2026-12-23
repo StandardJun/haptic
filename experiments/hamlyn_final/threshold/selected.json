@@ -1,0 +1,39 @@
+{
+ "rule": "candidates 1.03-1.30; zero abnormal vertices on threshold-set clean scenes at 40 contacts (all seeds); maximum mean Dice at 40 contacts over threshold-set lesion scenes; ties to the higher ratio",
+ "condition": "no_prior",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "config_ratio": 1.102,
+ "selected": 1.05,
+ "selected_on_h14_only": 1.05,
+ "selected_on_h19_only": 1.04,
+ "detail": {
+  "all": {
+   "apparent_ratio": 1.05,
+   "n_lesion_scenes": 10,
+   "dice_40_mean": 0.7979444917039007,
+   "dice_40_se": 0.043888365584307296,
+   "clean_runs": 12,
+   "clean_runs_with_false_positive": 0
+  },
+  "h14": {
+   "apparent_ratio": 1.05,
+   "n_lesion_scenes": 6,
+   "dice_40_mean": 0.8907928041244827,
+   "dice_40_se": 0.03216620082755446,
+   "clean_runs": 6,
+   "clean_runs_with_false_positive": 0
+  },
+  "h19": {
+   "apparent_ratio": 1.04,
+   "n_lesion_scenes": 4,
+   "dice_40_mean": 0.6614245215661959,
+   "dice_40_se": 0.020340168096974236,
+   "clean_runs": 6,
+   "clean_runs_with_false_positive": 0
+  }
+ }
+}

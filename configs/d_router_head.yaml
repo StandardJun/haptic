@@ -1,0 +1,72 @@
+# D 최종 방법: 상태를 보고 고르는 정책(state_selector_early_boundary) + 학습된 판정 단계(prediction_head).
+# 출처: experiments/surrogate_router 보존본(2026-11-28)의 head_model. 정책 값과 계수는 보존본에서 고정한 그대로다.
+# 조건: 서로게이트 조직, dome 961점, 최대 압입 4 mm, 지도 설정 ℓ 16 mm · σ_g 0.2 · τ 0.02 · background robust.
+# 장면은 보존본과 같은 규칙·시드(scene_seed 2026112808)지만 강성 표가 다르다.
+#   보존본: 임시 강성 표 → 40회 Dice 0.717.  이 파일: main의 문헌 강성 표 → 숫자가 달라진다.
+# 판정 단계의 계수는 임시 강성 표에서 학습한 것이고, 문헌 표로 다시 학습하지 않았다.
+# 실행: python -m explore.run_experiment --config configs/d_router_head.yaml
+name: d_router_head
+scene_seed: 2026112808
+seeds: [0, 1, 2, 3, 4]
+budgets: [5, 10, 20, 40]
+workers: 6
+base:
+  n_scenes: 100
+  validate: false
+  mesh:
+    name: dome
+    params: {size_m: 0.06, n: 31, curvature_radius_m: 0.06}
+  scenes:
+    name: mock_scenes
+    params:
+      table_mu_offset: {liver: 0.08, spleen: -0.07, pancreas: 0.06}
+      table_sd_scale: 1.5
+      atypical_frac: 0.3
+      atypical_shift: 0.35
+      atypical_shift_sd: 0.1
+      radius_m: [0.004, 0.012]
+      stiffness_ratio: [2.5, 10.0]
+  tissue:
+    name: surrogate
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.004
+    max_force_N: 1.0
+reference_tissue:
+  name: surrogate
+  params: {noise_rel: 0.0, noise_abs_N: 0.0}
+methods:
+- name: gp_straddle
+  policy:
+    name: gp_straddle
+- name: router
+  policy: &router
+    name: state_selector_early_boundary
+    params:
+      variant: probe
+      early_steps: 6
+      early_enter: 0.1
+      early_exit: 0.05
+      max_uncertainty_run: 1
+      probe_boundary_low: 0.05
+- name: router_head
+  policy: *router
+  prediction_head: explore/anomaly_head_spatial_l2_0p01_w0p25.json
+priors:
+- name: prior
+  override:
+    prior:
+      name: confusion_prior
+      params: {mode: classifier}
+    mapper:
+      name: graph_gp
+      params: {background: robust, lengthscale_m: 0.016, sigma_g: 0.2, model_noise: 0.02, broad_prob: 0.0}
+- name: no_prior
+  override:
+    prior:
+      name: confusion_prior
+      params: {mode: flat}
+    mapper:
+      name: graph_gp
+      params: {background: robust, lengthscale_m: 0.016, sigma_g: 0.2, model_noise: 0.02, broad_prob: 0.0, diffuse_prob: 0.0}

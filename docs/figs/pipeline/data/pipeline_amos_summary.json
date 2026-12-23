@@ -1,0 +1,283 @@
+{
+ "name": "pipeline_amos",
+ "perception": {
+  "n_scenes": 99,
+  "detected": 99,
+  "label_counts": {
+   "liver": 99
+  },
+  "mask_iou_median": 0.9830726227885901,
+  "mask_iou_min": 0.44521119415956895,
+  "mean_probabilities": [
+   0.9744879787564229,
+   0.014223362961616002,
+   0.00022424752950582654,
+   0.011064410752455109
+  ],
+  "allowed_vertices_mean": 48.101010101010104,
+  "allowed_vertices_min": 8,
+  "all_candidates_allowed": 73,
+  "organs": [
+   "liver",
+   "spleen",
+   "pancreas",
+   "other"
+  ],
+  "organ_views": {
+   "n_scenes": 99,
+   "detected": 99,
+   "correct": 83,
+   "accuracy": 0.8383838383838383,
+   "accuracy_by_organ": {
+    "liver": 1.0,
+    "pancreas": 0.7575757575757576,
+    "spleen": 0.7575757575757576
+   },
+   "mean_p_true_organ": 0.8152452148152488,
+   "mask_iou_median": 0.9680868167202572
+  }
+ },
+ "metrics": [
+  {
+   "prior": "no_perception",
+   "output": "raw",
+   "step": 5,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.16996364827829422,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "raw",
+   "step": 10,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.17040251745225524,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "raw",
+   "step": 20,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.16938396981723097,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "raw",
+   "step": 30,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.16918844378223813,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "raw",
+   "step": 40,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.16919284076654775,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "head",
+   "step": 5,
+   "dice_abn": 0.07766576275608622,
+   "false_alarm_rate": 0.0003590421439366741,
+   "logE_rmse": 0.14697243650713226,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "head",
+   "step": 10,
+   "dice_abn": 0.1992871246450454,
+   "false_alarm_rate": 0.0004661095164569118,
+   "logE_rmse": 0.1283886702915058,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "head",
+   "step": 20,
+   "dice_abn": 0.31897985353527114,
+   "false_alarm_rate": 0.00015750066560022308,
+   "logE_rmse": 0.11574359269837463,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "head",
+   "step": 30,
+   "dice_abn": 0.3728474046679333,
+   "false_alarm_rate": 0.00010515127727716039,
+   "logE_rmse": 0.11246609987036686,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "no_perception",
+   "output": "head",
+   "step": 40,
+   "dice_abn": 0.39709033486442796,
+   "false_alarm_rate": 4.833019187086173e-05,
+   "logE_rmse": 0.11037244935268696,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "raw",
+   "step": 5,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.17137274814277897,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "raw",
+   "step": 10,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.17045986291879153,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "raw",
+   "step": 20,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.16946100536426068,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "raw",
+   "step": 30,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.16928434549628482,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "raw",
+   "step": 40,
+   "dice_abn": 0.0,
+   "false_alarm_rate": 0.0,
+   "logE_rmse": 0.16923269881921035,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "head",
+   "step": 5,
+   "dice_abn": 0.07993454905848599,
+   "false_alarm_rate": 0.00041110920631301485,
+   "logE_rmse": 0.14697269450818556,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "head",
+   "step": 10,
+   "dice_abn": 0.1923553783193597,
+   "false_alarm_rate": 0.0004661095164569118,
+   "logE_rmse": 0.12870764584784658,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "head",
+   "step": 20,
+   "dice_abn": 0.31529616989082404,
+   "false_alarm_rate": 0.00015750066560022308,
+   "logE_rmse": 0.11578674940568952,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "head",
+   "step": 30,
+   "dice_abn": 0.36523733622513027,
+   "false_alarm_rate": 0.00020834543695797433,
+   "logE_rmse": 0.11252266365445038,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  },
+  {
+   "prior": "perception",
+   "output": "head",
+   "step": 40,
+   "dice_abn": 0.38836705606626987,
+   "false_alarm_rate": 4.833019187086173e-05,
+   "logE_rmse": 0.11035210086882279,
+   "clean_fp": 0.0,
+   "n_rows": 99,
+   "n_abn": 66,
+   "n_clean": 33
+  }
+ ],
+ "note": "raw = 강성 지도 그대로, head = FEM 판정 모델을 거친 지도. Dice는 이상 장면, 나머지는 설명대로(run_fem_live)."
+}

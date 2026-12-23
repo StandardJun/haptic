@@ -1,0 +1,14 @@
+tissue:
+  name: fem
+  params:
+    mesh_size_m: 0.00075
+    refinement_radius_m: 0.002
+    growth: 1.7
+    n_samples: 4
+    element_order: 1
+    max_dofs: 180000
+press:
+  max_depth_m: 0.0005
+  max_force_N: 1.0
+estimator:
+  name: hertz_ls

@@ -1,0 +1,36 @@
+{
+  "budgets": {
+    "40": {
+      "metric_rows": 30000,
+      "metric_recomputation_max_error": {
+        "dice": 0.0,
+        "false_alarm_rate": 0.0,
+        "clean_scene_false_positive": 0.0,
+        "detected": 0.0,
+        "logE_rmse": 0.0
+      },
+      "genuine_unique_allowed_contacts": 40,
+      "original_reference_frames_bitwise_equal": 15000,
+      "first30_probability_scores_bitwise_unchanged": true,
+      "physical_mean_sd_bitwise_unchanged": true
+    },
+    "45": {
+      "metric_rows": 32000,
+      "metric_recomputation_max_error": {
+        "dice": 0.0,
+        "false_alarm_rate": 0.0,
+        "clean_scene_false_positive": 0.0,
+        "detected": 0.0,
+        "logE_rmse": 0.0
+      },
+      "genuine_unique_allowed_contacts": 45,
+      "original_reference_frames_bitwise_equal": 15000,
+      "first30_probability_scores_bitwise_unchanged": true,
+      "physical_mean_sd_bitwise_unchanged": true
+    }
+  },
+  "first40_equal_in_both_deployment_choices": true,
+  "model_selection_after_previous100_scores": false,
+  "new_independent_validation": false,
+  "provenance": "Same genuinely selected prefix; no future measurements enter40-contact output."
+}

@@ -1,0 +1,40 @@
+# C 비교 실험: 지도 모델 × 사전 조건 × 미만성 가설 × 계층 구조. 목업 조직 기준(결과는 낙관적, docs/mapping/README.md 0절).
+name: mapping_compare
+seeds: [0, 1, 2, 3, 4]
+report_budgets: [1, 2, 3, 5, 10, 20]
+
+base:
+  n_scenes: 100
+  validate: false
+  mesh: {name: mock_grid, params: {size_m: 0.04, n: 20}}
+  prior: {name: mock_prior, params: {mode: uniform}}
+  scenes: {name: mock_scenes}
+  tissue: {name: mock}
+  estimator: {name: hertz_ls}
+  mapper: {name: graph_gp}
+  policy: {name: grid}
+  press: {max_depth_m: 0.004, max_force_N: 1.0}
+
+conditions:
+  - name: nearest_mock          # 기준: 목업 Mapper
+    override: {mapper: {name: mock_nearest}}
+  - name: no_prior              # 사전 없음(배경 사전 매우 넓게), 미만성 가설 없음
+    override:
+      prior: {name: mock_prior, params: {mode: flat}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: uniform               # 장기 모름, 미만성 가설 없음
+    override:
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: oracle                # 정답 장기, 미만성 가설 없음
+    override:
+      prior: {name: mock_prior, params: {mode: oracle}}
+      mapper: {name: graph_gp, params: {diffuse_prob: 0.0}}
+  - name: uniform_diffuse       # 장기 모름 + 미만성 가설(graph_gp 기본값)
+    override: {}
+  - name: oracle_diffuse        # 정답 장기 + 미만성 가설
+    override:
+      prior: {name: mock_prior, params: {mode: oracle}}
+  - name: oracle_nohier         # 정답 장기 + 계층 없음(배경을 장기 평균으로 고정)
+    override:
+      prior: {name: mock_prior, params: {mode: oracle}}
+      mapper: {name: graph_gp, params: {hierarchical: false, diffuse_prob: 0.0}}

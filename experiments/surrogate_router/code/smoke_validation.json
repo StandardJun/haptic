@@ -1,0 +1,16 @@
+{
+  "backend": "surrogate only",
+  "scenes": 8,
+  "seed": 0,
+  "prior": "prior",
+  "contacts": 40,
+  "replayed_frames": 328,
+  "all_archived_numeric_fields_match": true,
+  "four_metric_max_error": {
+    "dice": 0.0,
+    "false_alarm_rate": 0.0,
+    "logE_rmse": 0.0,
+    "clean_scene_false_positive": 0.0
+  },
+  "full100_rerun_this_turn": false
+}

@@ -1,0 +1,18 @@
+seed: 0
+base_config: configs/contact_organ.yaml
+vertex_id: 598
+reference_radius_m: 0.006
+reference_center_depth_m: 0.011
+reference_stiffness_ratio: 5.0
+stiffness_ratios: [1.0, 3.0, 5.0, 10.0]
+radii_m: [0.004, 0.006, 0.008]
+center_depths_m: [0.008, 0.011, 0.016, 0.021]
+support_fractions: [0.10, 0.20, 0.30, 0.40]
+convergence_relative_tolerance: 0.05
+mesh_levels:
+  - {name: coarse, mesh_size_m: 0.0015, coarse_size_m: 0.012, inclusion_divisions: 3}
+  - {name: medium, mesh_size_m: 0.001, coarse_size_m: 0.010, inclusion_divisions: 4}
+  - {name: fine, mesh_size_m: 0.00075, coarse_size_m: 0.008, inclusion_divisions: 5}
+  - {name: finest, mesh_size_m: 0.0005, coarse_size_m: 0.006, inclusion_divisions: 6}
+  # Added after the 0.75 -> 0.5 mm comparison exceeded the preset 5% target.
+  - {name: extra_fine, mesh_size_m: 0.00035, coarse_size_m: 0.0045, inclusion_divisions: 8}

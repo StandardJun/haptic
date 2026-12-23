@@ -1,0 +1,103 @@
+# 남은 횟수를 아는 정책(gp_straddle_budget) + 함께 고른 지도 설정(prior_robust_tuned). 확인용(어긋남) 장면.
+# 값은 튜닝용 장면(configs/tune_pipeline.yaml, scene_seed 20261116)에서 골랐다. 이 파일의 장면으로 값을 고르지 않는다.
+# gp_straddle_budget은 per_budget: true라서 보고 예산마다 에피소드를 따로 돌린다.
+name: d_budget_mismatch
+scene_seed: 20261114
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+budgets:
+- 5
+- 10
+- 20
+- 40
+workers: 6
+base:
+  n_scenes: 100
+  validate: false
+  mesh:
+    name: dome
+    params:
+      size_m: 0.06
+      n: 31
+      curvature_radius_m: 0.06
+  scenes:
+    name: mock_scenes
+    params:
+      table_mu_offset:
+        liver: 0.08
+        spleen: -0.07
+        pancreas: 0.06
+      table_sd_scale: 1.5
+      atypical_frac: 0.3
+      atypical_shift: 0.35
+      atypical_shift_sd: 0.1
+      radius_m:
+      - 0.004
+      - 0.012
+      stiffness_ratio:
+      - 2.5
+      - 10.0
+  tissue:
+    name: surrogate
+  estimator:
+    name: hertz_ls
+  press:
+    max_depth_m: 0.004
+    max_force_N: 1.0
+reference_tissue:
+  name: surrogate
+  params:
+    noise_rel: 0.0
+    noise_abs_N: 0.0
+methods:
+- name: grid
+  policy:
+    name: grid_geodesic
+- name: gp_straddle
+  policy:
+    name: gp_straddle
+- name: gp_straddle_budget
+  per_budget: true
+  policy:
+    name: gp_straddle_budget
+    params:
+      kappa_end: 1.0
+      kappa_far: 16
+      horizon: 40
+priors:
+- name: prior_robust
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+- name: prior_robust_tuned
+  override:
+    prior:
+      name: confusion_prior
+      params:
+        mode: classifier
+    mapper:
+      name: graph_gp
+      params:
+        background: robust
+        lengthscale_m: 0.016
+        sigma_g: 0.2
+        model_noise: 0.02
+figures:
+  map_scene_ids:
+  - 5
+  - 6
+  map_steps:
+  - 0
+  - 10
+  - 40
+  map_method: gp_straddle

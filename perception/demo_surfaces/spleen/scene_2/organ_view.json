@@ -1,0 +1,14 @@
+{
+  "scene_id": 2,
+  "source": "results/perception_surface_validation/segformer_seed311/surfaces.csv",
+  "sample": "amos_0016_spleen_v0_clear_front",
+  "model": "SegFormer-B0",
+  "status": "ok",
+  "label": "spleen",
+  "probabilities": [
+    0.005535242215599903,
+    0.7825038794086722,
+    0.000890332188771728,
+    0.2110705461869562
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "haptic-early-area-head-v2",
+  "base_path": "results/d_fem_early_staged154_frozen_model.json",
+  "base_sha256": "6d0a41f96b3812d1d3721ef6fc3d8e2c44e000e03a3e714eb4cbdc209605fda1",
+  "early_model_path": "results/d_fem_early_curve_retrained154_models/curve_interaction_cost0.5.json",
+  "early_model_sha256": "b6280fe735a321cca4a7a52bea8d6ff900dd7da7a0ace9efd51f9e14de3c8b97",
+  "start_contacts": 5,
+  "power": 2,
+  "radius_m": 0.005,
+  "source_sha256": {
+    "explore/fem_early_area_head_v2.py": "fa960126fe3b35bc0425e7000e7f5a5591d3bd137bee84aa790aecb0b7ab74b3"
+  },
+  "selection_data": "DEV200 early operating point; DEV20 transition check (subset of DEV200). No selection on previous100.",
+  "prior100_used_for_selection": false,
+  "user_preference": "User chose higher early Dice with increased early false alarms disclosed. Development operating target approximately 0.10 percent FAR; not a guaranteed cap.",
+  "semantics": "Classification scores, not calibrated probabilities. Early area is checked against current late evidence after contact10. Frozen output returned exactly at contact40.",
+  "planned_recheck": "Previouslyevaluated100, not newly independent cohort",
+  "transition": "Keep10contactpositivearea if supportedbycurrentrawlate classifier; rampthreshold to final lateoperatingpoint; original40 mapreturnedexactly",
+  "memory_contacts": 10,
+  "final_contacts": 40,
+  "handoff_raw_score_start": 0.15
+}
